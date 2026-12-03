@@ -392,7 +392,7 @@ API が無い・アカウントで一度だけ行うなど、ワークフロー�
 
 ## License
 
-All rights reserved. 詳しくは [LICENSE](LICENSE) を見てください。
+© 2026 Takumi Muraishi. All rights reserved. 詳しくは [LICENSE](LICENSE) を見てください。
 
 - リポジトリは CI のために public にしていますが、オープンソースではありません。ソースコード・絵・App Store の掲載情報の複製、改変、再配布、ストアへの提出は、書面での許可がない限りできません
 - 「Kobuta Tap」「こぶたタップ」の名前、アイコン、キャラクターを、ほかのアプリに使うこともできません
