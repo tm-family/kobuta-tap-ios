@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 設定（音と振動のオン・オフ、購入の復元、広告のプライバシー設定、ライセンス）。タイトルの右上のボタンから開く
+/// 設定（音と振動のオン・オフ、購入の復元、広告のプライバシー設定、ライセンス、著作権表示）。タイトルの右上のボタンから開く
 struct SettingsView: View {
     let onBack: () -> Void
     let onLicenses: () -> Void
@@ -58,6 +58,12 @@ struct SettingsView: View {
                 }
                 linkRow(icon: "doc.text.fill", title: String(localized: "ライセンス"), action: onLicenses)
                     .accessibilityIdentifier("settings_licenses")
+                // 著作権表示は、ライセンスを開かなくても見える場所にも出す
+                Text(verbatim: Credits.copyright)
+                    .font(.kRounded(12, .medium))
+                    .foregroundStyle(Color.ink.opacity(0.6))
+                    .padding(.top, 4)
+                    .accessibilityIdentifier("settings_copyright")
                 Spacer()
             }
             .padding(.horizontal, 16)
@@ -122,7 +128,7 @@ struct SettingsView: View {
     }
 }
 
-/// ライセンス（音の素材のクレジットと、フォントのライセンス）
+/// ライセンス（このアプリの著作権表示、音の素材のクレジット、フォントのライセンス）
 struct LicensesView: View {
     let onBack: () -> Void
 
@@ -139,6 +145,15 @@ struct LicensesView: View {
                 }
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
+                        // このアプリ自身の権利を先に書き、ほかの人の素材のクレジットと分ける
+                        heading(String(localized: "著作権"))
+                        Text(verbatim: "\(Credits.copyright). All rights reserved.")
+                            .font(.kRounded(14, .bold))
+                            .foregroundStyle(Color.ink)
+                            .accessibilityIdentifier("licenses_copyright")
+                        Text("キャラクターや絵などのこのアプリの内容を、許可なく複製・再配布することはできません。")
+                            .font(.kRounded(12, .medium))
+                            .foregroundStyle(.secondary)
                         heading(String(localized: "BGM"))
                         ForEach(Credits.music) { entry($0) }
                         heading(String(localized: "効果音"))

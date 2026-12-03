@@ -1233,6 +1233,38 @@
         }
       }
     },
+    "著作権": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "著作権"
+          }
+        }
+      }
+    },
+    "キャラクターや絵などのこのアプリの内容を、許可なく複製・再配布することはできません。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The contents of this app, including its characters and artwork, may not be copied or redistributed without permission."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャラクターや絵などのこのアプリの内容を、許可なく複製・再配布することはできません。"
+          }
+        }
+      }
+    },
     "効果音": {
       "localizations": {
         "en": {
