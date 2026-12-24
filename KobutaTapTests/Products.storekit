@@ -10,18 +10,18 @@
       "internalID" : "6755000001",
       "localizations" : [
         {
-          "description" : "広告を見ずに続けられ、りんごも取れます。5 種類の傘のきせかえが使えます。",
-          "displayName" : "広告なし＋傘のきせかえ",
+          "description" : "広告なしで続けられ、降り方を5種から選べます",
+          "displayName" : "広告なし＋降り方5種",
           "locale" : "ja"
         },
         {
-          "description" : "Skip ads and unlock 5 umbrella designs.",
-          "displayName" : "No Ads + Umbrella Pack",
+          "description" : "Continue without ads and pick from 5 rides.",
+          "displayName" : "No Ads + 5 Rides",
           "locale" : "en_US"
         }
       ],
       "productID" : "jp.shilokuma.TinyPigTap.premium",
-      "referenceName" : "Premium (No Ads + Umbrella Pack)",
+      "referenceName" : "Premium (No Ads + Rides)",
       "type" : "NonConsumable"
     }
   ],
