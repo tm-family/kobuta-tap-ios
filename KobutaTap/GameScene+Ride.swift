@@ -33,7 +33,7 @@ extension GameScene {
         }
     }
 
-    private static func idleAction(for motion: RideStyle.Part.Motion) -> SKAction {
+    private static func idleAction(for motion: RideStyle.PartMotion) -> SKAction {
         switch motion {
         case .flap:
             return .repeatForever(.animate(with: birdTextures, timePerFrame: 0.25))
@@ -104,74 +104,67 @@ extension GameScene {
     }
 
     private func exitAction(index: Int, tapped: Bool, direction: CGFloat, width: CGFloat, height: CGFloat) -> SKAction {
+        let exit: SKAction
         switch ride {
         case .leaf:
             return .removeFromParent()
-
         case .bird:
-            // 羽ばたきを速くして、斜め上へ飛び去る
-            let duration: TimeInterval = tapped ? 0.6 : 0.8
-            let perFrame: TimeInterval = tapped ? 0.1 : 0.15
-            let fly = SKAction.moveBy(x: direction * width * 0.9, y: height * (tapped ? 1.8 : 1.5), duration: duration)
-            fly.timingMode = .easeIn
-            // group は中のいちばん長い動きで終わるので、羽ばたきは回数を決めて止める（repeatForever にしない）
-            let flaps = Int((duration / (perFrame * 2)).rounded(.up))
-            return .sequence([
-                .group([
-                    .repeat(.animate(with: Self.birdTextures, timePerFrame: perFrame), count: flaps),
-                    fly,
-                    .sequence([.wait(forDuration: duration - 0.2), .fadeOut(withDuration: 0.2)])
-                ]),
-                .removeFromParent()
-            ])
-
+            exit = birdExit(tapped: tapped, direction: direction, width: width, height: height)
         case .parachute:
-            if tapped {
-                let up = SKAction.moveBy(x: direction * width * 0.2, y: height * 1.2, duration: 1.0)
-                up.timingMode = .easeOut
-                return .sequence([
-                    .group([up, .sequence([.wait(forDuration: 0.6), .fadeOut(withDuration: 0.4)])]),
-                    .removeFromParent()
-                ])
-            }
-            // しぼみながら後ろに落ちる
-            return .sequence([
-                .group([
-                    .scaleY(to: 0.35, duration: 0.4),
-                    .moveBy(x: direction * width * 0.4, y: -height * 0.35, duration: 0.4),
-                    .rotate(toAngle: direction * 0.5, duration: 0.4)
-                ]),
-                .wait(forDuration: 0.5),
-                .fadeOut(withDuration: 0.3),
-                .removeFromParent()
-            ])
-
+            exit = parachuteExit(tapped: tapped, direction: direction, width: width, height: height)
         case .balloons:
             // 風船だけが、1 つずつずれて空へ帰る
             let spread = CGFloat(index - 1) * width * 0.25
             let up = SKAction.moveBy(x: spread + direction * width * 0.2, y: height * 2.2, duration: 1.4 + Double(index) * 0.15)
             up.timingMode = .easeIn
-            return .sequence([
-                .group([up, .sequence([.wait(forDuration: 1.0), .fadeOut(withDuration: 0.4)])]),
-                .removeFromParent()
-            ])
-
+            exit = .group([up, Self.fadeOut(after: 1.0, duration: 0.4)])
         case .fluff:
+            // ふわりと斜め上へ飛んでいく
             let up = SKAction.moveBy(x: direction * width * 0.6, y: height * 1.2, duration: 1.6)
             up.timingMode = .easeInEaseOut
-            return .sequence([
-                .group([
-                    up,
-                    .rotate(byAngle: direction * 0.4, duration: 1.6),
-                    .sequence([.wait(forDuration: 1.1), .fadeOut(withDuration: 0.5)])
-                ]),
-                .removeFromParent()
-            ])
-
+            exit = .group([up, .rotate(byAngle: direction * 0.4, duration: 1.6), Self.fadeOut(after: 1.1, duration: 0.5)])
         case .bubble:
             // ふくらんで、ぱちんと割れる
-            return .sequence([.scale(to: 1.15, duration: 0.08), .fadeOut(withDuration: 0.1), .removeFromParent()])
+            exit = .sequence([.scale(to: 1.15, duration: 0.08), .fadeOut(withDuration: 0.1)])
         }
+        return .sequence([exit, .removeFromParent()])
+    }
+
+    /// 羽ばたきを速くして、斜め上へ飛び去る
+    private func birdExit(tapped: Bool, direction: CGFloat, width: CGFloat, height: CGFloat) -> SKAction {
+        let duration: TimeInterval = tapped ? 0.6 : 0.8
+        let perFrame: TimeInterval = tapped ? 0.1 : 0.15
+        let fly = SKAction.moveBy(x: direction * width * 0.9, y: height * (tapped ? 1.8 : 1.5), duration: duration)
+        fly.timingMode = .easeIn
+        // group は中のいちばん長い動きで終わるので、羽ばたきは回数を決めて止める（repeatForever にしない）
+        let flaps = Int((duration / (perFrame * 2)).rounded(.up))
+        return .group([
+            .repeat(.animate(with: Self.birdTextures, timePerFrame: perFrame), count: flaps),
+            fly,
+            Self.fadeOut(after: duration - 0.2, duration: 0.2)
+        ])
+    }
+
+    /// タップされたら上へ浮いて消える。着地したら、しぼみながら後ろに落ちる
+    private func parachuteExit(tapped: Bool, direction: CGFloat, width: CGFloat, height: CGFloat) -> SKAction {
+        if tapped {
+            let up = SKAction.moveBy(x: direction * width * 0.2, y: height * 1.2, duration: 1.0)
+            up.timingMode = .easeOut
+            return .group([up, Self.fadeOut(after: 0.6, duration: 0.4)])
+        }
+        return .sequence([
+            .group([
+                .scaleY(to: 0.35, duration: 0.4),
+                .moveBy(x: direction * width * 0.4, y: -height * 0.35, duration: 0.4),
+                .rotate(toAngle: direction * 0.5, duration: 0.4)
+            ]),
+            .wait(forDuration: 0.5),
+            .fadeOut(withDuration: 0.3)
+        ])
+    }
+
+    private static func fadeOut(after delay: TimeInterval, duration: TimeInterval) -> SKAction {
+        .sequence([.wait(forDuration: delay), .fadeOut(withDuration: duration)])
     }
 
     /// 鳥が驚いて飛び立ったときに舞い落ちる羽（2〜3 枚）

@@ -52,26 +52,33 @@ enum RideStyle: String, CaseIterable, Identifiable {
 // MARK: - 乗り物の部品
 
 extension RideStyle {
+    /// 部品の、落ちているあいだの動き
+    enum PartMotion {
+        /// 2 枚の絵を交互に出す（鳥）
+        case flap
+        /// 支点のまわりに揺れる（half は片道の秒数）
+        case swing(angle: CGFloat, half: TimeInterval, delay: TimeInterval = 0)
+        /// 揺れながら、少しふくらむ（綿毛）
+        case drift(angle: CGFloat, half: TimeInterval)
+        /// 縦横にぷるぷるする（シャボン玉）
+        case wobble
+    }
+
     /// 乗り物の部品。絵はキャラクターと同じ 200×220 の枠に、重なる位置で描いてある
     struct Part {
-        /// 落ちているあいだの動き
-        enum Motion {
-            /// 2 枚の絵を交互に出す（鳥）
-            case flap
-            /// 支点のまわりに揺れる（half は片道の秒数）
-            case swing(angle: CGFloat, half: TimeInterval, delay: TimeInterval)
-            /// 揺れながら、少しふくらむ（綿毛）
-            case drift(angle: CGFloat, half: TimeInterval)
-            /// 縦横にぷるぷるする（シャボン玉）
-            case wobble
-        }
-
         let texture: String
         /// 支点（絵の座標。左上が 0）。この点を中心に動かす
         let pivot: CGPoint
+        let motion: PartMotion
         /// キャラクターより手前に描くか
-        let isFront: Bool
-        let motion: Motion
+        var isFront = false
+
+        init(_ texture: String, x: CGFloat, y: CGFloat, _ motion: PartMotion, isFront: Bool = false) {
+            self.texture = texture
+            self.pivot = CGPoint(x: x, y: y)
+            self.motion = motion
+            self.isFront = isFront
+        }
     }
 
     /// 絵の枠の大きさ（部品とキャラクターで共通）
@@ -84,24 +91,19 @@ extension RideStyle {
         case .leaf:
             []
         case .bird:
-            [Part(texture: "ride_bird_up", pivot: CGPoint(x: 100, y: 100), isFront: false, motion: .flap)]
+            [Part("ride_bird_up", x: 100, y: 100, .flap)]
         case .parachute:
-            [Part(texture: "ride_parachute", pivot: CGPoint(x: 100, y: 100), isFront: false,
-                  motion: .swing(angle: 0.07, half: 1.3, delay: 0))]
+            [Part("ride_parachute", x: 100, y: 100, .swing(angle: 0.07, half: 1.3))]
         case .balloons:
             [
-                Part(texture: "ride_balloon_blue", pivot: CGPoint(x: 90, y: 100), isFront: false,
-                     motion: .swing(angle: 0.10, half: 1.1, delay: 0)),
-                Part(texture: "ride_balloon_yellow", pivot: CGPoint(x: 110, y: 100), isFront: false,
-                     motion: .swing(angle: 0.10, half: 1.3, delay: 0.4)),
-                Part(texture: "ride_balloon_pink", pivot: CGPoint(x: 108, y: 98), isFront: false,
-                     motion: .swing(angle: 0.07, half: 1.0, delay: 0.2))
+                Part("ride_balloon_blue", x: 90, y: 100, .swing(angle: 0.10, half: 1.1)),
+                Part("ride_balloon_yellow", x: 110, y: 100, .swing(angle: 0.10, half: 1.3, delay: 0.4)),
+                Part("ride_balloon_pink", x: 108, y: 98, .swing(angle: 0.07, half: 1.0, delay: 0.2))
             ]
         case .fluff:
-            [Part(texture: "ride_fluff", pivot: CGPoint(x: 100, y: 100), isFront: false,
-                  motion: .drift(angle: 0.10, half: 1.8))]
+            [Part("ride_fluff", x: 100, y: 100, .drift(angle: 0.10, half: 1.8))]
         case .bubble:
-            [Part(texture: "ride_bubble", pivot: CGPoint(x: 100, y: 132), isFront: true, motion: .wobble)]
+            [Part("ride_bubble", x: 100, y: 132, .wobble, isFront: true)]
         }
     }
 
