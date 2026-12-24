@@ -12,11 +12,13 @@ extension GameScene {
         let rect = playRect
         let hard = mode != .relaxed && board.scenery.phase == .night
         for item in board.items {
-            let texture = item.kind.textureName(item.tapped ? .tapped : .normal, hard: hard, skin: umbrellaSkin)
+            let texture = item.kind.textureName(item.tapped ? .tapped : .normal, hard: hard, ride: ride)
             let node = ItemNode(kind: item.kind, textureName: texture, width: baseWidth)
             node.position = CGPoint(x: rect.minX + rect.width * item.x, y: size.height * item.y)
             node.zRotation = item.angle
             node.isResolved = true
+            // タップしたあとの絵は、乗り物が去ったあとなので付けない
+            if !item.tapped { attachRide(to: node, animated: false) }
             addChild(node)
             boardNodes.append(node)
         }

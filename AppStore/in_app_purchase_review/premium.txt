@@ -1,4 +1,4 @@
-"No Ads + Umbrella Pack" is a non-consumable In-App Purchase with two benefits.
+"No Ads + 5 Rides" is a non-consumable In-App Purchase with two benefits. It is the only In-App Purchase in the app.
 
 1. No ads
 The app shows only rewarded ads, and only when the player chooses to watch one:
@@ -6,16 +6,17 @@ The app shows only rewarded ads, and only when the player chooses to watch one:
 - Challenge: the 1st, 4th, 7th, ... apple in each play is taken with "Watch an Ad to Take It".
 After the purchase, these buttons become "Continue" and the apples are taken without an ad.
 
-2. Umbrellas
-Five umbrella designs for the piglets: Cherry Blossom, Sunflower, Maple Leaves, Snowflake and Polka Dot. The Leaf umbrella is free.
+2. Rides
+Five ways for the characters to float down: Flying Bird, Parachute, Balloons, Dandelion Fluff and Soap Bubble. The Leaf Umbrella is free.
+The rides change only the look. Scores, hit areas, falling speed and difficulty are the same with every ride.
 
 HOW TO PURCHASE
 No login or account is required.
-1. On the title screen, tap the umbrella button at the top right ("Umbrellas").
-2. On the "Umbrellas" screen, tap "Buy for <price>" and confirm the purchase.
-3. After the purchase, tap an umbrella to use it. The piglets carry it in the game.
+1. On the title screen, tap "Rides" (next to "How to Play").
+2. On the "Rides" screen, tap "Buy for <price>" and confirm the purchase.
+3. After the purchase, tap a ride to use it. It is used from the next play.
 
 HOW TO RESTORE
-Tap "Restore Purchases" on the "Umbrellas" screen, or open Settings (the gear button on the title screen) and tap "Restore Purchases".
+Tap "Restore Purchases" on the "Rides" screen, or open Settings (the gear button on the title screen) and tap "Restore Purchases".
 
-The screenshot shows the English UI. On Japanese devices, the same screen is labeled "きせかえ" [Umbrellas].
+The screenshot shows the English UI. On Japanese devices, the same screen is labeled "降り方" [Rides].

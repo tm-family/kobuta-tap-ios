@@ -14,7 +14,7 @@
   "inAppPurchases": [
     {
       "productId": "jp.shilokuma.TinyPigTap.premium",
-      "referenceName": "Premium (No Ads + Umbrella Pack)",
+      "referenceName": "Premium (No Ads + Rides)",
       "type": "NON_CONSUMABLE",
       "familySharable": false,
       "price": { "baseTerritory": "JPN", "customerPrice": 100 },
@@ -25,12 +25,12 @@
       },
       "localizations": {
         "ja": {
-          "name": "広告なし＋傘のきせかえ",
-          "description": "広告を見ずに続けられ、りんごも取れます。5 種類の傘のきせかえが使えます。"
+          "name": "広告なし＋降り方5種",
+          "description": "広告なしで続けられ、降り方を5種から選べます"
         },
         "en-US": {
-          "name": "No Ads + Umbrella Pack",
-          "description": "Skip ads and unlock 5 umbrella designs."
+          "name": "No Ads + 5 Rides",
+          "description": "Continue without ads and pick from 5 rides."
         }
       }
     }
