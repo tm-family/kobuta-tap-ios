@@ -4,7 +4,7 @@ import StoreKit
 import StoreKitTest
 import Testing
 
-/// 課金「広告なし＋傘のきせかえ」。
+/// 課金「広告なし＋降り方 5 種」。
 /// 購入・返金は、コマンドラインのテスト実行では StoreKit のテスト環境が設定を書き込めず（SKInternalErrorDomain 3）、
 /// 購入の確認待ちのまま止まるので、ここでは確かめない（TestFlight の Sandbox で確かめる）
 @MainActor
@@ -46,9 +46,9 @@ struct StoreTests {
     /// 復元の結果のダイアログ。やめたときは出さない
     @Test
     func restoreNotices() {
-        #expect(DressUpView.notice(for: .restored)?.title == String(localized: "購入を復元しました"))
-        #expect(DressUpView.notice(for: .notFound)?.title == String(localized: "復元できる購入がありません"))
-        #expect(DressUpView.notice(for: .failed("理由"))?.message == "理由")
-        #expect(DressUpView.notice(for: .cancelled) == nil)
+        #expect(RideShopView.notice(for: .restored)?.title == String(localized: "購入を復元しました"))
+        #expect(RideShopView.notice(for: .notFound)?.title == String(localized: "復元できる購入がありません"))
+        #expect(RideShopView.notice(for: .failed("理由"))?.message == "理由")
+        #expect(RideShopView.notice(for: .cancelled) == nil)
     }
 }

@@ -22,7 +22,7 @@ enum ScreenshotDemo {
         case playNight = "play_night"
         case modes
         case relaxed
-        case dressUp = "dress_up"
+        case rides
         case result
         case howTo = "how_to"
     }
@@ -66,7 +66,7 @@ extension ScreenshotDemo {
         let score: Int
         /// りんごの数。nil ならモードの初めの数（のんびりは無し）
         var apples: Int?
-        var skin: UmbrellaSkin = .leaf
+        var ride: RideStyle = .leaf
         let items: [Item]
         var popups: [Popup] = []
         /// 結果の画面を重ねるときの内訳
@@ -162,14 +162,14 @@ private extension ScreenshotDemo.Board {
         )
     }
 
-    /// 春の「のんびり」。桜の傘
+    /// 春の「のんびり」。風船で降りる
     static var relaxed: Self {
         Self(
             mode: .relaxed,
             scenery: Scenery(phase: .day, season: .spring),
             elapsed: 0,
             score: 37,
-            skin: .sakura,
+            ride: .balloons,
             items: [
                 .init(kind: .piglet, x: 0.28, y: 0.8, angle: 0.18),
                 .init(kind: .piglet, x: 0.72, y: 0.66, angle: -0.16),

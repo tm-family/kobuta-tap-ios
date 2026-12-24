@@ -39,8 +39,8 @@ struct KobutaTap: App {
             ContentView()
         case .modes:
             ModeSelectView(onSelect: { _ in }, onBack: {})
-        case .dressUp:
-            DressUpView(onBack: {})
+        case .rides:
+            RideShopView(onBack: {})
         case .howTo:
             HowToView(onBack: {})
         case .playDay, .playNight, .relaxed, .result:

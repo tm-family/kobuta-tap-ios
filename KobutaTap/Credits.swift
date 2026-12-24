@@ -14,6 +14,10 @@ struct Credit: Identifiable {
 }
 
 enum Credits {
+    /// このアプリの著作権表示（設定とライセンスに出す）。
+    /// App Store の著作権表示（AppStore/metadata/shared.json の copyright）と同じにする
+    static let copyright = "© 2026 Takumi Muraishi"
+
     /// BGM。Kevin MacLeod の曲は CC BY 4.0 なので、作者が指定する書式のクレジットが必須
     /// （書式は https://incompetech.com/music/royalty-free/faq.html ）
     static let music: [Credit] = [

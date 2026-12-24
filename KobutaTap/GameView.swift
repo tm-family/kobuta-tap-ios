@@ -33,7 +33,7 @@ struct GameView: View {
             size: CGSize(width: 390, height: 844),
             mode: board.mode,
             state: state,
-            umbrellaSkin: board.skin,
+            ride: board.ride,
             board: board
         ))
     }
@@ -253,8 +253,13 @@ struct IntroCard: View {
                 ZStack {
                     Circle().fill(.white.opacity(0.85)).frame(width: 190, height: 190)
                     // 横長のレンガも丸の中に収まるよう、幅と高さの両方を 150 までにする
-                    Image(kind.textureName(.normal, skin: .current(purchased: Monetization.adsRemoved)))
-                        .resizable().scaledToFit().frame(maxWidth: 150, maxHeight: 150)
+                    if kind.isAnimal {
+                        // プレイ中と同じ降り方で見せる
+                        RidePreview(ride: .current(purchased: Monetization.adsRemoved), kind: kind, width: 136)
+                    } else {
+                        Image(kind.textureName(.normal))
+                            .resizable().scaledToFit().frame(maxWidth: 150, maxHeight: 150)
+                    }
                 }
                 .padding(.bottom, 20)
                 VStack(spacing: 12) {

@@ -4,7 +4,14 @@ struct TitleView: View {
     let onStart: () -> Void
     let onHowTo: () -> Void
     let onSettings: () -> Void
-    let onDressUp: () -> Void
+    let onRides: () -> Void
+
+    /// 選んでいる降り方（購入していなければ葉っぱの傘）。降り方の画面から戻ると、選び直したもので描き直す
+    @AppStorage(RideStyle.selectedKey) private var selectedRide = RideStyle.leaf.rawValue
+
+    private var ride: RideStyle {
+        Store.shared.isPurchased ? RideStyle(rawValue: selectedRide) ?? .leaf : .leaf
+    }
 
     var body: some View {
         ZStack {
@@ -12,21 +19,15 @@ struct TitleView: View {
             VStack(spacing: 20) {
                 Spacer()
                 LogoView(size: 46)
-                SwayingCharacter(image: "piglet_normal", width: 170)
+                RidePreview(ride: ride, width: 170, sways: true)
+                    .id(ride)
                 Spacer()
                 PillButton(title: String(localized: "タップしてスタート"), action: onStart)
-                Button {
-                    SoundPlayer.shared.play(.button)
-                    onHowTo()
-                } label: {
-                    Text("遊び方")
-                        .font(.kRounded(16, .bold))
-                        .foregroundStyle(Color.ink)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 8)
-                        .background(.white.opacity(0.75), in: Capsule())
+                HStack(spacing: 12) {
+                    subButton("遊び方", action: onHowTo)
+                    // 降り方の画面（課金「広告なし＋降り方 5 種」の購入・復元と、降り方を選ぶ）
+                    subButton("降り方", action: onRides)
                 }
-                .buttonStyle(.plain)
                 Spacer().frame(height: 60)
             }
             .padding(.horizontal, 44)
@@ -35,7 +36,6 @@ struct TitleView: View {
             VStack {
                 HStack(spacing: 12) {
                     Spacer()
-                    IconButton(systemName: "umbrella.fill", label: String(localized: "きせかえ"), action: onDressUp)
                     IconButton(systemName: "trophy.fill", label: String(localized: "ランキング")) {
                         GameCenter.shared.showLeaderboard()
                     }
@@ -46,6 +46,26 @@ struct TitleView: View {
             .padding(.horizontal, 16)
             .padding(.top, 12)
         }
+    }
+}
+
+private extension TitleView {
+    /// 「タップしてスタート」の下に並べる小さいボタン
+    func subButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button {
+            SoundPlayer.shared.play(.button)
+            action()
+        } label: {
+            Text(title)
+                .font(.kRounded(16, .bold))
+                .foregroundStyle(Color.ink)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 8)
+                .background(.white.opacity(0.75), in: Capsule())
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
