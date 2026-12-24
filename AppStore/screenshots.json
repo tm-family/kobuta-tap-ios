@@ -21,7 +21,7 @@
     { "file": "03_home", "scene": "home" },
     { "file": "04_modes", "scene": "modes" },
     { "file": "05_relaxed", "scene": "relaxed" },
-    { "file": "06_dress_up", "scene": "dress_up" },
+    { "file": "06_rides", "scene": "rides" },
     { "file": "07_result", "scene": "result" },
     { "file": "08_how_to", "scene": "how_to" }
   ],
