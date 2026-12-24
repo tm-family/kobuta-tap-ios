@@ -193,6 +193,10 @@ struct RideShopView: View {
             VStack(spacing: 4) {
                 RidePreview(ride: ride, width: 72)
                     .opacity(locked ? 0.45 : 1)
+                    .padding(.vertical, 4)
+                    .frame(maxWidth: .infinity)
+                    // 白い綿毛やシャボン玉が見えるよう、空の色を敷く
+                    .background(Color(hex: 0xCFEAF9), in: .rect(cornerRadius: 12))
                     .overlay(alignment: .bottomTrailing) {
                         if locked {
                             Image(systemName: "lock.fill")
