@@ -1,13 +1,14 @@
 import StoreKit
 import SwiftUI
 
-/// きせかえ（タイトルの右上の傘のボタンから開く）。
-/// 購入前は、課金「広告なし＋傘のきせかえ」の内容・購入・復元と、鍵のついた傘の見本。購入後は傘を選べる
-struct DressUpView: View {
+/// 降り方の画面（タイトルの「降り方」から開く）。
+/// 購入前は、課金「広告なし＋降り方 5 種」の内容・購入・復元と、鍵のついた降り方の見本（葉っぱの傘だけ選べる）。
+/// 購入後は 6 種から選べ、選んだものは次のプレイから使う
+struct RideShopView: View {
     let onBack: () -> Void
 
     @Environment(\.purchase) private var purchase
-    @AppStorage(UmbrellaSkin.selectedKey) private var selectedRaw = UmbrellaSkin.leaf.rawValue
+    @AppStorage(RideStyle.selectedKey) private var selectedRaw = RideStyle.leaf.rawValue
     @State private var isBusy = false
     @State private var notice: Notice?
 
@@ -24,7 +25,7 @@ struct DressUpView: View {
             Backdrop()
             VStack(spacing: 14) {
                 ZStack {
-                    Text("きせかえ").font(.kRounded(18)).foregroundStyle(Color.ink)
+                    Text("降り方").font(.kRounded(18)).foregroundStyle(Color.ink)
                     HStack {
                         BackButton(action: onBack)
                         Spacer()
@@ -32,10 +33,12 @@ struct DressUpView: View {
                 }
                 ScrollView {
                     VStack(spacing: 14) {
-                        if !store.isPurchased {
+                        if store.isPurchased {
+                            purchasedBadge
+                        } else {
                             premiumCard
                         }
-                        skinGrid
+                        rideGrid
                     }
                     .padding(.bottom, 24)
                 }
@@ -52,17 +55,18 @@ struct DressUpView: View {
 
     private var premiumCard: some View {
         VStack(spacing: 12) {
-            Text("広告なし＋傘のきせかえ").font(.kRounded(18)).foregroundStyle(Color.ink)
+            Text("広告なし＋降り方5種").font(.kRounded(18)).foregroundStyle(Color.ink)
             VStack(alignment: .leading, spacing: 6) {
                 benefit("広告を見ずに続けられ、りんごも取れます")
-                benefit("5 種類の傘のきせかえが使えます")
+                benefit("降り方を5種から選べます")
+                benefit("点数や難しさは変わりません")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             PillButton(title: purchaseTitle, fill: .kGreen, textColor: .white) {
                 Task { await buy() }
             }
             .disabled(isBusy)
-            .accessibilityIdentifier("dressup_purchase")
+            .accessibilityIdentifier("rides_purchase")
             Button {
                 SoundPlayer.shared.play(.button)
                 Task { await restore() }
@@ -71,10 +75,21 @@ struct DressUpView: View {
             }
             .buttonStyle(.plain)
             .disabled(isBusy)
-            .accessibilityIdentifier("dressup_restore")
+            .accessibilityIdentifier("rides_restore")
         }
         .padding(20)
         .background(.white, in: .rect(cornerRadius: 24))
+    }
+
+    /// 購入済みの印
+    private var purchasedBadge: some View {
+        Text("購入済み：広告なし・降り方5種")
+            .font(.kRounded(14, .bold))
+            .foregroundStyle(Color.kGreen)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(.white.opacity(0.9), in: Capsule())
+            .accessibilityIdentifier("rides_purchased")
     }
 
     private func benefit(_ text: LocalizedStringKey) -> some View {
@@ -107,7 +122,7 @@ struct DressUpView: View {
             case .purchased:
                 notice = Notice(
                     title: String(localized: "ありがとうございます！"),
-                    message: String(localized: "広告なしで遊べるようになり、傘を選べるようになりました")
+                    message: String(localized: "広告なしで遊べるようになり、降り方を選べるようになりました")
                 )
             case .pending:
                 notice = Notice(
@@ -137,7 +152,7 @@ struct DressUpView: View {
     static func notice(for outcome: Store.RestoreOutcome) -> Notice? {
         switch outcome {
         case .restored:
-            Notice(title: String(localized: "購入を復元しました"), message: String(localized: "広告なしで遊べ、傘を選べます"))
+            Notice(title: String(localized: "購入を復元しました"), message: String(localized: "広告なしで遊べ、降り方を選べます"))
         case .notFound:
             Notice(
                 title: String(localized: "復元できる購入がありません"),
@@ -150,36 +165,33 @@ struct DressUpView: View {
         }
     }
 
-    // MARK: 傘の一覧
+    // MARK: 降り方の一覧
 
-    /// いま使う傘（購入していなければ葉っぱ）。@AppStorage を読み、選び直したらすぐ描き直す
-    private var current: UmbrellaSkin {
-        store.isPurchased ? UmbrellaSkin(rawValue: selectedRaw) ?? .leaf : .leaf
+    /// いま使う降り方（購入していなければ葉っぱの傘）。@AppStorage を読み、選び直したらすぐ描き直す
+    private var current: RideStyle {
+        store.isPurchased ? RideStyle(rawValue: selectedRaw) ?? .leaf : .leaf
     }
 
-    private var skinGrid: some View {
+    private var rideGrid: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-            ForEach(UmbrellaSkin.allCases) { skin in
-                skinCell(skin)
+            ForEach(RideStyle.allCases) { ride in
+                rideCell(ride)
             }
         }
         .padding(14)
         .background(.white.opacity(0.9), in: .rect(cornerRadius: 24))
     }
 
-    private func skinCell(_ skin: UmbrellaSkin) -> some View {
-        let locked = !skin.isFree && !store.isPurchased
-        let selected = skin == current
+    private func rideCell(_ ride: RideStyle) -> some View {
+        let locked = !ride.isFree && !store.isPurchased
+        let selected = ride == current
         return Button {
             guard !locked else { return }
             SoundPlayer.shared.play(.button)
-            selectedRaw = skin.rawValue
+            selectedRaw = ride.rawValue
         } label: {
             VStack(spacing: 4) {
-                Image(ItemKind.piglet.textureName(.normal, skin: skin))
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 76)
+                RidePreview(ride: ride, width: 72)
                     .opacity(locked ? 0.45 : 1)
                     .overlay(alignment: .bottomTrailing) {
                         if locked {
@@ -190,7 +202,11 @@ struct DressUpView: View {
                                 .background(Color(hex: 0x9A8F86), in: Circle())
                         }
                     }
-                Text(skin.title).font(.kRounded(13, .bold)).foregroundStyle(Color.ink)
+                Text(ride.title)
+                    .font(.kRounded(13, .bold))
+                    .foregroundStyle(Color.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
@@ -201,14 +217,15 @@ struct DressUpView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("skin_\(skin.rawValue)")
+        .accessibilityLabel(Text(ride.title))
+        .accessibilityIdentifier("ride_\(ride.rawValue)")
         .accessibilityValue(Text(selected ? String(localized: "選択中") : (locked ? String(localized: "購入すると使えます") : "")))
     }
 }
 
 extension View {
     /// 購入・復元の結果のダイアログ（OK で閉じる）
-    func noticeAlert(_ notice: Binding<DressUpView.Notice?>) -> some View {
+    func noticeAlert(_ notice: Binding<RideShopView.Notice?>) -> some View {
         alert(
             notice.wrappedValue?.title ?? "",
             isPresented: Binding(get: { notice.wrappedValue != nil }, set: { if !$0 { notice.wrappedValue = nil } }),

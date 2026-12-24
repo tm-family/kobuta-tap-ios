@@ -24,8 +24,8 @@ final class ItemNode: SKSpriteNode {
 final class GameScene: SKScene {
     let mode: GameMode
     private let state: GameState
-    /// このプレイでこぶたと着ぐるみのおおかみがさす傘（プレイの途中では変えない）
-    let umbrellaSkin: UmbrellaSkin
+    /// このプレイの降り方。プレイを始めたときに決め、途中では変えない（選び直しても、次のプレイから変わる）
+    let ride: RideStyle
 
     private var elapsed: TimeInterval = 0
     private var lastUpdate: TimeInterval?
@@ -42,12 +42,12 @@ final class GameScene: SKScene {
         size: CGSize,
         mode: GameMode,
         state: GameState,
-        umbrellaSkin: UmbrellaSkin = .current(purchased: Monetization.adsRemoved),
+        ride: RideStyle = .current(purchased: Monetization.adsRemoved),
         board: ScreenshotDemo.Board? = nil
     ) {
         self.mode = mode
         self.state = state
-        self.umbrellaSkin = umbrellaSkin
+        self.ride = ride
         self.board = board
         let scenery: Scenery = board?.scenery ?? (mode == .relaxed ? .now() : .challenge(.day))
         state.phase = scenery.phase
@@ -151,7 +151,7 @@ final class GameScene: SKScene {
     private func spawn() {
         let kind = ItemKind.random(mode: mode, phase: state.phase)
         let hard = mode != .relaxed && state.phase == .night
-        let node = ItemNode(kind: kind, textureName: kind.textureName(.normal, hard: hard, skin: umbrellaSkin), width: baseWidth)
+        let node = ItemNode(kind: kind, textureName: kind.textureName(.normal, hard: hard, ride: ride), width: baseWidth)
 
         let margin = node.size.width * 0.5
         let rect = playRect
@@ -159,7 +159,10 @@ final class GameScene: SKScene {
                                 y: size.height + node.size.height)
         addChild(node)
 
-        if kind.isAnimal { startSway(node) }
+        if kind.isAnimal {
+            attachRide(to: node)
+            startSway(node)
+        }
 
         // 足もと（アイテムは中心）が地面に着く高さまで落とす
         let targetY = kind.isAnimal
@@ -179,7 +182,8 @@ final class GameScene: SKScene {
         }
     }
 
-    /// 傘のてっぺんを支点に、振り子のように揺れながら降りる
+    /// 傘のてっぺんを支点に、振り子のように揺れながら降りる。
+    /// どの降り方でも体の揺れは同じにする（タップのしやすさをそろえるため。乗り物ごとの動きは部品だけに付ける）
     private func startSway(_ node: ItemNode) {
         let relaxed = mode == .relaxed
         let dx: CGFloat = relaxed ? 24 : 14
@@ -271,7 +275,8 @@ private extension GameScene {
         state.addScore(points)
         state.tappedCount[node.kind, default: 0] += 1
         state.combo += 1
-        node.texture = SKTexture(imageNamed: node.kind.textureName(.tapped, skin: umbrellaSkin))
+        node.texture = SKTexture(imageNamed: node.kind.textureName(.tapped, ride: ride))
+        releaseRide(from: node, tapped: true)
         popup(L10n.points(points), at: at, color: .systemPink)
         popup(L10n.oink, at: CGPoint(x: at.x, y: at.y + 26), size: 16)
         if state.combo.isMultiple(of: Tuning.comboStep) {
@@ -300,7 +305,8 @@ private extension GameScene {
         SoundPlayer.shared.play(.wolf)
         state.combo = 0
         state.missCount += 1
-        node.texture = SKTexture(imageNamed: node.kind.textureName(.tapped, skin: umbrellaSkin))
+        node.texture = SKTexture(imageNamed: node.kind.textureName(.tapped, ride: ride))
+        releaseRide(from: node, tapped: true)
         popup(node.kind == .wolf ? L10n.grr : L10n.busted, at: at, color: .systemRed)
         if mode != .relaxed {
             loseApple()

@@ -18,30 +18,34 @@ enum ItemKind: String, CaseIterable, Hashable {
     /// 初めて出てきたときにお知らせを出すか
     var hasIntro: Bool { self == .golden || self == .disguise || self == .brick || self == .apple }
 
-    /// アセットカタログの画像名（仕様書「種類_状態」）。こぶたと着ぐるみのおおかみは、傘のきせかえに合わせた絵にする
-    func textureName(_ pose: Pose, hard: Bool = false, skin: UmbrellaSkin = .leaf) -> String {
-        let base: String
+    /// アセットカタログの画像名（仕様書「種類_状態」）。
+    /// 葉っぱの傘のほかの降り方では、傘を持たない絵にする。乗り物につかまる降り方は両手を頭の上に寄せた絵（_hang）、
+    /// シャボン玉は手を外側へ斜めに挙げた絵（_float）、逃げるときは傘をかつがない絵（_run_free）。
+    /// 尻もちの絵（_sit）は傘を落としているので、どの降り方でも同じ
+    func textureName(_ pose: Pose, hard: Bool = false, ride: RideStyle = .leaf) -> String {
         switch self {
         case .brick: return "item_brick"
         case .apple: return "item_apple"
-        case .disguise where pose == .normal && hard: base = "disguise_hard"
-        default: base = "\(rawValue)_\(pose.rawValue)"
+        default: break
         }
-        // 座った絵は傘を落としているので、きせかえの絵は無い
-        guard usesUmbrellaSkin, pose != .sit else { return base }
-        return base + skin.textureSuffix
+        guard ride != .leaf else {
+            return self == .disguise && pose == .normal && hard ? "disguise_hard" : "\(rawValue)_\(pose.rawValue)"
+        }
+        let hold = ride.characterPose
+        switch pose {
+        case .normal: return self == .disguise && hard ? "disguise_hard_\(hold)" : "\(rawValue)_\(hold)"
+        case .tapped: return "\(rawValue)_\(hold)_tapped"
+        case .run: return "\(rawValue)_run_free"
+        case .sit: return "\(rawValue)_sit"
+        }
     }
 
-    /// 傘のきせかえの対象か（金のこぶたとおおかみの傘は対象外）。
-    /// 着ぐるみのおおかみも、こぶたと同じ傘をさす（違う傘だと、傘だけで見分けられてしまうため）
-    var usesUmbrellaSkin: Bool { self == .piglet || self == .disguise }
-
-    /// 着地して落とす傘の絵
-    func umbrellaTexture(skin: UmbrellaSkin = .leaf) -> String {
+    /// 着地して落とす傘の絵（葉っぱの傘で降りたときだけ落とす）
+    var umbrellaTexture: String {
         switch self {
         case .golden: "umbrella_gold"
         case .wolf: "umbrella_wolf"
-        default: skin.umbrellaTexture
+        default: "umbrella_leaf"
         }
     }
 
