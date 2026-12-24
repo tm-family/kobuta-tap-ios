@@ -1825,134 +1825,6 @@
         }
       }
     },
-    "葉っぱ": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leaf"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "葉っぱ"
-          }
-        }
-      }
-    },
-    "桜": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cherry Blossom"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "桜"
-          }
-        }
-      }
-    },
-    "ひまわり": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sunflower"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ひまわり"
-          }
-        }
-      }
-    },
-    "紅葉": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maple Leaves"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "紅葉"
-          }
-        }
-      }
-    },
-    "雪の結晶": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Snowflake"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "雪の結晶"
-          }
-        }
-      }
-    },
-    "水玉": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Polka Dot"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "水玉"
-          }
-        }
-      }
-    },
-    "きせかえ": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Umbrellas"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "きせかえ"
-          }
-        }
-      }
-    },
-    "広告なし＋傘のきせかえ": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No Ads + Umbrella Pack"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "広告なし＋傘のきせかえ"
-          }
-        }
-      }
-    },
     "広告を見ずに続けられ、りんごも取れます": {
       "localizations": {
         "en": {
@@ -1965,22 +1837,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "広告を見ずに続けられ、りんごも取れます"
-          }
-        }
-      }
-    },
-    "5 種類の傘のきせかえが使えます": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock 5 umbrella designs"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "5 種類の傘のきせかえが使えます"
           }
         }
       }
@@ -2065,22 +1921,6 @@
         }
       }
     },
-    "広告なしで遊べるようになり、傘を選べるようになりました": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can now play without ads and choose an umbrella."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "広告なしで遊べるようになり、傘を選べるようになりました"
-          }
-        }
-      }
-    },
     "承認を待っています": {
       "localizations": {
         "en": {
@@ -2161,22 +2001,6 @@
         }
       }
     },
-    "広告なしで遊べ、傘を選べます": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can play without ads and choose an umbrella."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "広告なしで遊べ、傘を選べます"
-          }
-        }
-      }
-    },
     "復元できる購入がありません": {
       "localizations": {
         "en": {
@@ -2253,6 +2077,230 @@
           "stringUnit": {
             "state": "translated",
             "value": "購入すると使えます"
+          }
+        }
+      }
+    },
+    "降り方": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rides"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "降り方"
+          }
+        }
+      }
+    },
+    "広告なし＋降り方5種": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Ads + 5 Rides"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告なし＋降り方5種"
+          }
+        }
+      }
+    },
+    "降り方を5種から選べます": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick from 5 rides"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "降り方を5種から選べます"
+          }
+        }
+      }
+    },
+    "点数や難しさは変わりません": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scores and difficulty stay the same"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点数や難しさは変わりません"
+          }
+        }
+      }
+    },
+    "購入済み：広告なし・降り方5種": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchased: No Ads · 5 Rides"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入済み：広告なし・降り方5種"
+          }
+        }
+      }
+    },
+    "広告なしで遊べ、降り方を選べます": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can play without ads and pick a ride."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告なしで遊べ、降り方を選べます"
+          }
+        }
+      }
+    },
+    "広告なしで遊べるようになり、降り方を選べるようになりました": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can now play without ads and pick a ride."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "広告なしで遊べるようになり、降り方を選べるようになりました"
+          }
+        }
+      }
+    },
+    "葉っぱの傘": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaf Umbrella"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "葉っぱの傘"
+          }
+        }
+      }
+    },
+    "羽ばたく鳥": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flying Bird"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "羽ばたく鳥"
+          }
+        }
+      }
+    },
+    "パラシュート": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parachute"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パラシュート"
+          }
+        }
+      }
+    },
+    "風船": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balloons"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "風船"
+          }
+        }
+      }
+    },
+    "たんぽぽの綿毛": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dandelion Fluff"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "たんぽぽの綿毛"
+          }
+        }
+      }
+    },
+    "シャボン玉": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soap Bubble"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シャボン玉"
+          }
+        }
+      }
+    },
+    "ぱちん": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pop!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ぱちん"
           }
         }
       }

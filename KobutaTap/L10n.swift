@@ -11,6 +11,7 @@ enum L10n {
     static var ouch: String { String(localized: "いてて…") }
     static var thud: String { String(localized: "ごとっ") }
     static var rolling: String { String(localized: "ころころ〜") }
+    static var pop: String { String(localized: "ぱちん") }
     static var combo: String { String(localized: "コンボ！") }
     static var spotted: String { String(localized: "見破り！") }
     static var shieldOn: String { String(localized: "レンガで守る！") }

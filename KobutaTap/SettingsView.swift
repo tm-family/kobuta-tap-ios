@@ -8,7 +8,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.soundKey) private var soundOn = true
     @AppStorage(AppSettings.hapticsKey) private var hapticsOn = true
     @State private var isRestoring = false
-    @State private var restoreNotice: DressUpView.Notice?
+    @State private var restoreNotice: RideShopView.Notice?
 
     var body: some View {
         ZStack {
@@ -39,12 +39,12 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings_haptics")
                 }
                 .background(.white, in: .rect(cornerRadius: 24))
-                // 機種変更や再インストールのあとに、課金「広告なし＋傘のきせかえ」を取り戻す
+                // 機種変更や再インストールのあとに、課金「広告なし＋降り方 5 種」を取り戻す
                 linkRow(icon: "arrow.clockwise", title: String(localized: "購入を復元")) {
                     guard !isRestoring else { return }
                     isRestoring = true
                     Task {
-                        restoreNotice = DressUpView.notice(for: await Store.shared.restore())
+                        restoreNotice = RideShopView.notice(for: await Store.shared.restore())
                         isRestoring = false
                     }
                 }

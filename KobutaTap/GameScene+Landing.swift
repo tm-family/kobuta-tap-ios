@@ -2,17 +2,21 @@ import SpriteKit
 
 /// 着地したときの動き（こぶた・おおかみは尻もちをついて逃げる、レンガはうもれる、りんごは転がる）
 extension GameScene {
-    /// ぽてっ → 尻もち → 傘を拾って走って逃げる
+    /// ぽてっ → 尻もち → 傘を拾って走って逃げる。
+    /// 葉っぱの傘のほかの降り方では、乗り物が先に去り、手ぶらで逃げる（傘は落とさない）
     func animalLanding(_ node: ItemNode, reaction: String) {
         let kind = node.kind
-        // 足もと基準に切り替える
         let x = node.frame.midX
+        let dir: CGFloat = x < size.width / 2 ? -1 : 1   // 近い方の端へ逃げる
+        // 乗り物は、位置と支点を変える前に外す
+        releaseRide(from: node, tapped: false, awayFrom: dir)
+        // 足もと基準に切り替える
         node.zRotation = 0
         node.anchorPoint = CGPoint(x: 0.5, y: 0.03)
         node.position = CGPoint(x: x, y: groundY)
 
-        let dir: CGFloat = x < size.width / 2 ? -1 : 1   // 近い方の端へ逃げる
-        let umbrella = SKSpriteNode(imageNamed: kind.umbrellaTexture(skin: umbrellaSkin))
+        let dropsUmbrella = ride == .leaf
+        let umbrella = SKSpriteNode(imageNamed: kind.umbrellaTexture)
         umbrella.size = CGSize(width: node.size.width * 0.62, height: node.size.width * 0.62 * 120 / 140)
         umbrella.position = CGPoint(x: x - dir * node.size.width * 0.6, y: groundY + umbrella.size.width * 0.25)
         umbrella.zRotation = dir * 1.75
@@ -28,7 +32,7 @@ extension GameScene {
             .run { [weak self, weak umbrella] in
                 MainActor.assumeIsolated {
                     guard let self, let umbrella else { return }
-                    self.addChild(umbrella)
+                    if dropsUmbrella { self.addChild(umbrella) }
                     self.popup(reaction, at: CGPoint(x: x, y: self.groundY + width * 1.35))
                 }
             },
@@ -36,7 +40,7 @@ extension GameScene {
             .run { [weak umbrella] in
                 MainActor.assumeIsolated { umbrella?.removeFromParent() }
             },
-            .setTexture(SKTexture(imageNamed: kind.textureName(.run, skin: umbrellaSkin))),
+            .setTexture(SKTexture(imageNamed: kind.textureName(.run, ride: ride))),
             .scaleX(to: dir, y: 1, duration: 0),   // 走る絵は右向き。左へ逃げるときは反転
             .moveBy(x: dir * size.width * 0.75, y: 0, duration: 0.9),
             .removeFromParent()
