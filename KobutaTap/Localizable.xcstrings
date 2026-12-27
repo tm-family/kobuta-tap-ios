@@ -1825,18 +1825,18 @@
         }
       }
     },
-    "広告を見ずに続けられ、りんごも取れます": {
+    "1回の購入で、5種すべてが使えて、広告もなくなります。点数や難しさは変わりません。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continue and pick up apples without ads"
+            "value": "One purchase unlocks all 5 and removes ads. Scores and difficulty stay the same."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "広告を見ずに続けられ、りんごも取れます"
+            "value": "1回の購入で、5種すべてが使えて、広告もなくなります。点数や難しさは変わりません。"
           }
         }
       }
@@ -2070,7 +2070,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Available after purchase"
+            "value": "Unlock with purchase"
           }
         },
         "ja": {
@@ -2081,18 +2081,18 @@
         }
       }
     },
-    "降り方": {
+    "着せ替え": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rides"
+            "value": "Customize"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "降り方"
+            "value": "着せ替え"
           }
         }
       }
@@ -2113,34 +2113,18 @@
         }
       }
     },
-    "降り方を5種から選べます": {
+    "降りてくるときの姿を選べます": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick from 5 rides"
+            "value": "Choose how you float down."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "降り方を5種から選べます"
-          }
-        }
-      }
-    },
-    "点数や難しさは変わりません": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scores and difficulty stay the same"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点数や難しさは変わりません"
+            "value": "降りてくるときの姿を選べます"
           }
         }
       }
@@ -2301,6 +2285,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "ぱちん"
+          }
+        }
+      }
+    },
+    "決定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "決定"
+          }
+        }
+      }
+    },
+    "無料": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料"
           }
         }
       }
