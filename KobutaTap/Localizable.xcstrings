@@ -1457,18 +1457,18 @@
         }
       }
     },
-    "のんびり以外では、りんごが1つ増える": {
+    "りんごが1つ増える。のんびりでは3点": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In every mode except Relax, you get one more apple"
+            "value": "Gives you one more apple. In Relax, it's 3 points."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "のんびり以外では、りんごが1つ増える"
+            "value": "りんごが1つ増える。のんびりでは3点"
           }
         }
       }
