@@ -86,12 +86,12 @@ final class KobutaTapUITests: XCTestCase {
         XCTAssertTrue(app.buttons["タップしてスタート"].waitForExistence(timeout: 5))
     }
 
-    /// タイトル → 降り方（購入前は購入・復元のボタンと鍵つきの降り方）→ タイトル
+    /// タイトル → 着せ替え（購入前は購入・復元のボタンと鍵つきの降り方。鍵つきをタップすると見本だけ見られる）→ タイトル
     @MainActor
     func testRides() throws {
         let app = launch(language: "ja")
 
-        let rides = app.buttons["降り方"]
+        let rides = app.buttons["着せ替え"]
         XCTAssertTrue(rides.waitForExistence(timeout: 10))
         rides.tap()
 
@@ -100,6 +100,14 @@ final class KobutaTapUITests: XCTestCase {
         for ride in ["leaf", "bird", "parachute", "balloons", "fluff", "bubble"] {
             XCTAssertTrue(app.buttons["ride_\(ride)"].exists, ride)
         }
+        // 購入前は「決定」が無く、鍵つきを選ぶと「購入すると使えます」が出る
+        XCTAssertFalse(app.buttons["rides_done"].exists)
+        XCTAssertFalse(app.staticTexts["rides_locked_note"].exists)
+        app.buttons["ride_bird"].tap()
+        XCTAssertTrue(app.staticTexts["rides_locked_note"].waitForExistence(timeout: 5))
+        app.buttons["ride_leaf"].tap()
+        XCTAssertFalse(app.staticTexts["rides_locked_note"].exists)
+
         app.buttons["‹ 戻る"].tap()
         XCTAssertTrue(app.buttons["タップしてスタート"].waitForExistence(timeout: 5))
     }
