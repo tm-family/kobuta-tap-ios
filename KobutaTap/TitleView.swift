@@ -6,7 +6,7 @@ struct TitleView: View {
     let onSettings: () -> Void
     let onRides: () -> Void
 
-    /// 選んでいる降り方（購入していなければ葉っぱの傘）。降り方の画面から戻ると、選び直したもので描き直す
+    /// 選んでいる降り方（購入していなければ葉っぱの傘）。着せ替えの画面で「決定」して戻ると、選び直したもので描き直す
     @AppStorage(RideStyle.selectedKey) private var selectedRide = RideStyle.leaf.rawValue
 
     private var ride: RideStyle {
@@ -24,9 +24,9 @@ struct TitleView: View {
                 Spacer()
                 PillButton(title: String(localized: "タップしてスタート"), action: onStart)
                 HStack(spacing: 12) {
-                    subButton("遊び方", action: onHowTo)
-                    // 降り方の画面（課金「広告なし＋降り方 5 種」の購入・復元と、降り方を選ぶ）
-                    subButton("降り方", action: onRides)
+                    subButton("遊び方", icon: "questionmark.circle", tint: .ink, action: onHowTo)
+                    // 着せ替えの画面（課金「広告なし＋降り方 5 種」の購入・復元と、降り方を選ぶ）
+                    subButton("着せ替え", icon: "balloon.fill", tint: .kPink, action: onRides)
                 }
                 Spacer().frame(height: 60)
             }
@@ -50,20 +50,26 @@ struct TitleView: View {
 }
 
 private extension TitleView {
-    /// 「タップしてスタート」の下に並べる小さいボタン
-    func subButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+    /// 「タップしてスタート」の下に並べる、小さな絵つきのボタン（遊び方は？、着せ替えは風船）
+    func subButton(_ title: LocalizedStringKey, icon: String, tint: Color, action: @escaping () -> Void) -> some View {
         Button {
             SoundPlayer.shared.play(.button)
             action()
         } label: {
-            Text(title)
-                .font(.kRounded(16, .bold))
-                .foregroundStyle(Color.ink)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 8)
-                .background(.white.opacity(0.75), in: Capsule())
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
+            HStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(tint)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.kRounded(16, .bold))
+                    .foregroundStyle(Color.ink)
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 8)
+            .background(.white.opacity(0.75), in: Capsule())
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

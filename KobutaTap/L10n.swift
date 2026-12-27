@@ -37,7 +37,7 @@ enum L10n {
         case .golden: String(localized: "たまにしか出ないごほうび")
         case .disguise: String(localized: "こぶたにそっくり。つり目としっぽをよく見て")
         case .brick: String(localized: "タップすると5秒間、おおかみをタップしてもミスにならない")
-        case .apple: String(localized: "のんびり以外では、りんごが1つ増える")
+        case .apple: String(localized: "りんごが1つ増える。のんびりでは3点")
         default: ""
         }
     }
