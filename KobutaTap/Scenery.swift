@@ -274,9 +274,6 @@ final class BackgroundNode: SKNode {
             canvas.sprite("sky_cloud", x: centerX + 80 * unit, y: height - 300 * unit, width: 84 * unit, zPosition: 2)
             canvas.sprite("sky_cloud", x: centerX - 230 * unit, y: height - 320 * unit, width: 90 * unit, zPosition: 2)
             canvas.sprite("sky_cloud", x: centerX + 240 * unit, y: height - 210 * unit, width: 90 * unit, zPosition: 2)
-            if scenery.season == .summer {
-                canvas.sprite("sky_cumulus", x: centerX + 80 * unit, y: 230 * unit, width: 160 * unit, zPosition: 2)
-            }
         case .evening:
             if drawsSkyBodies {
                 canvas.sprite("sky_sun_evening", x: centerX, y: 138 * unit, width: 128 * unit, zPosition: 1)
