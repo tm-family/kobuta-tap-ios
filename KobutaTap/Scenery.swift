@@ -299,6 +299,17 @@ final class BackgroundNode: SKNode {
         }
     }
 
+    /// 季節の飾りを寄せる色と割合（昼は寄せない）
+    static func decorationTint(season: Season, phase: Phase) -> (color: UIColor, factor: CGFloat) {
+        switch (season, phase) {
+        case (_, .day): (.black, 0)
+        case (.winter, .evening): (UIColor(hex: 0xE8907A), 0.18)
+        case (.winter, .night): (UIColor(hex: 0x2E3F75), 0.45)
+        case (_, .evening): (.black, 0.12)
+        case (_, .night): (.black, 0.35)
+        }
+    }
+
     /// 地面（横長の帯。画面より狭いときは横に引き伸ばす）
     private func addGround(_ scenery: Scenery, to canvas: Canvas) -> SKSpriteNode {
         let unit = canvas.unit
@@ -311,15 +322,17 @@ final class BackgroundNode: SKNode {
         return ground
     }
 
-    /// 季節の飾り（夜と夕方は少し暗くする）と舞うもの
+    /// 季節の飾り（夜と夕方は少し暗くする）と舞うもの。
+    /// 冬の雪の地面は、黒に寄せると灰色にくすむので、夕方は夕焼けの色、夜は紺色に寄せる
     private func addSeasonDecoration(_ season: Season, phase: Phase, ground: SKSpriteNode, to canvas: Canvas) {
         let deco = SKSpriteNode(imageNamed: "deco_\(season.rawValue)")
         deco.anchorPoint = CGPoint(x: 0.5, y: 0)
         deco.size = ground.size
         deco.position = ground.position
         deco.zPosition = 11
-        deco.color = .black
-        deco.colorBlendFactor = phase == .night ? 0.35 : (phase == .evening ? 0.12 : 0)
+        let tint = Self.decorationTint(season: season, phase: phase)
+        deco.color = tint.color
+        deco.colorBlendFactor = tint.factor
         canvas.root.addChild(deco)
 
         if let emitter = Self.particles(for: season, size: canvas.size, unit: canvas.unit) {
