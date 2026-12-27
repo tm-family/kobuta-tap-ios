@@ -26,7 +26,7 @@
 | `GameMode.swift` | モード、難易度ごとの速さ（`Difficulty`）、時間帯、調整用の数値（`Tuning`） |
 | `ItemKind.swift` | キャラクターの種類、画像名、大きさ、出現の重み |
 | `RideStyle.swift` / `GameScene+Ride.swift` | 降り方（葉っぱの傘は無料、ほかの 5 種は課金）と選んだ降り方、乗り物の部品の付け外しと動き |
-| `Store.swift` / `RideShopView.swift` | 課金「広告なし＋降り方 5 種」（StoreKit 2）、降り方の画面（購入・復元・降り方を選ぶ） |
+| `Store.swift` / `RideShopView.swift` | 課金「広告なし＋降り方 5 種」（StoreKit 2）、着せ替えの画面（購入・復元・降り方を選ぶ） |
 | `Scenery.swift` | 時間帯と季節の判定、重ねて描く背景、60 秒のモードとちゃれんじの太陽と月の動き（`SkyBodies`） |
 | `GameView.swift` | プレイ画面の上部の表示、初登場のお知らせ、ひと休みの画面、続ける画面、結果 |
 | `TitleView.swift` / `HowToView.swift` / `Backdrop.swift` | タイトル、モード選択、遊び方、共通部品（ロゴ、ボタン） |
@@ -59,7 +59,7 @@
 ### 課金（StoreKit）
 
 - 課金は「広告なし＋降り方 5 種」（`jp.shilokuma.TinyPigTap.premium`、100 円の買い切り）の 1 つだけです。購入すると、広告を見ずに続ける・りんごを取れ、降り方を 5 種から選べます。App Store Connect への登録は下の「アプリ内課金」
-- タイトルの「降り方」から降り方の画面を開きます。購入前は課金の内容・購入・「購入を復元」と鍵つきの降り方、購入後は 6 種から選べます。設定画面にも「購入を復元」があります。遊んでいる最中には購入の案内を出しません
+- タイトルの「着せ替え」から着せ替えの画面を開きます。一覧で選んだ降り方が上の大きな見本で動き、購入前でも鍵つきの降り方の動きを見られます。購入前は一覧の下に課金の内容・購入・「購入を復元」、購入後は 6 種から選んで「決定」で覚えます（「戻る」では覚えません）。設定画面にも「購入を復元」があります。遊んでいる最中には購入の案内を出しません
 - 購入済みかは、購入の権利（`Transaction.currentEntitlements`）で決めます。起動直後や通信できないときのために前回の結果も覚えておき、`Transaction.updates` でほかの端末での購入・返金・保護者の承認を受け取ります
 - Debug ビルドでは、起動引数 `-debug_premium YES` で購入済みの見た目を確かめられます（Release では効きません）
 - `KobutaTapTests/Products.storekit` は StoreKit の設定ファイルです。Xcode で購入を試すときは、スキームの Run → Options → StoreKit Configuration に指定します（共有のスキームには入れていません）
@@ -258,9 +258,9 @@ App Store のプロダクトページに載せるものは、`AppStore/` の JSO
 - 撮影はアプリの撮影モード（[KobutaTap/Screenshot/ScreenshotDemo.swift](KobutaTap/Screenshot/ScreenshotDemo.swift)）で行います。`Tools/capture_screenshots.sh` が `-screenshot-demo -screenshot-scene <名前>` と言語を起動引数で渡し、アプリはデモデータで目的の画面を開きます
 - 画面を足すときは、`ScreenshotDemo.Scene` に case を足し、`KobutaTap.swift` の `rootView` で開く画面を返し、`AppStore/screenshots.json` の `scenes` に同じ名前を足します（1 表示サイズにつき 10 枚まで）
 - 撮影スクリプトは、連続して撮った 2 枚が同じになるまで待ってから撮ります（上限 40 秒）。`repeatForever` のようにずっと動き続けるアニメーションは、`ScreenshotDemo.isEnabled` のときは動かさず、決まった状態で止めます（タイトルのキャラクターの揺れは、揺れの真ん中で止めています）
-- 並べる順は、昼のプレイ・夜のプレイ・タイトル・モード選択・のんびり（春）・降り方・結果（ちゃれんじの自己ベスト更新）・遊び方です
+- 並べる順は、昼のプレイ・夜のプレイ・タイトル・モード選択・のんびり（春）・着せ替え・結果（ちゃれんじの自己ベスト更新）・遊び方です
 - ゲームの画面は、`ScreenshotDemo.Board`（並べるもの・浮かせる文字・点数・りんご・景色・結果の内訳）を `GameScene` に並べ、止めたまま撮ります。位置は遊ぶ範囲の幅と画面の高さに対する割合なので、iPad でも同じ並びになります。自己ベストなど端末の記録には書き込みません
-- 撮影モードでは課金の商品を読みません（ストアの国で値段の表示が変わり、撮るたびにそろわないため）。降り方の画面は「購入する」のまま撮ります
+- 撮影モードでは課金の商品を読みません（ストアの国で値段の表示が変わり、撮るたびにそろわないため）。着せ替えの画面は「購入する」のまま撮ります
 - App Store Connect で必須なのは iPhone 6.1 / 6.3 inch（`APP_IPHONE_61`、1206x2622 か 1179x2556）と iPhone Duo（`APP_IPHONE_DUO`）です。iPad に対応するアプリは iPad 13 inch も必須です。大型ディスプレイ（6.5 / 6.7 / 6.9 inch、`APP_IPHONE_67`）は任意ですが、6.3 inch の元になるので必ず撮ります（反映だけ外すなら `display_types` に `APP_IPHONE_61,APP_IPHONE_DUO` のように必要なものだけ書きます）
 - 撮るのはリリースのときだけです。`release/**` ブランチを選んで手動実行します（それ以外のブランチでは止まります）
 - macOS ランナーの枠を開発のビルドと取り合わないよう、撮影は 1 本ずつ流します。6.3 inch（`deriveFrom`）は撮らずに 6.9 inch を ubuntu で縮めて作り、App Store Connect への反映も ubuntu で行います
@@ -339,7 +339,7 @@ App Store のプロダクトページに載せるものは、`AppStore/` の JSO
 - 課金を作るには、App Store Connect の「ビジネス」で「有料 App」の契約が有効になっていて、API キーに Admin か App Manager の役割が要ります。足りないと 403 で止まります
 - 表示名は 30 文字、説明は 45 文字までです。書き方・文字数・言語の漏れは、PR の `Verify/App Store metadata` で検査します。流す順は、dry-run で何をするかを確かめ → `dry_run` を外して実行、です
 - 審査用のスクリーンショットと審査メモ（英語）は `review` に書き、[AppStore/in_app_purchase_review/](AppStore/in_app_purchase_review/) に置きます。スクリーンショットは、載っているものと中身が違うときだけ載せ直します
-  - いまのスクリーンショットは、英語の iPhone の Simulator で、撮影モード（`-screenshot-scene rides`）で撮った購入前の降り方の画面です（撮影モードは商品を読まないので、ボタンは値段の無い「Buy」）。購入画面を変えたら撮り直します
+  - いまのスクリーンショットは、英語の iPhone の Simulator で、撮影モード（`-screenshot-scene rides`）で撮った購入前の着せ替えの画面です（撮影モードは商品を読まないので、ボタンは値段の無い「Buy」）。購入画面を変えたら撮り直します
   - アルファの無い縦向きの PNG（640x920 以上）にします。Simulator の画像はそのままで使えます。アルファがあれば `Tools/remove_alpha.swift` で消します
 - 審査への提出は、このワークフローでは行いません。最初の課金は、アプリのバージョンと一緒に審査に出します（バージョンのページの「App 内課金とサブスクリプション」で選びます）
 
