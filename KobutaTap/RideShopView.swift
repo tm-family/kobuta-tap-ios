@@ -3,16 +3,20 @@ import SwiftUI
 
 /// 着せ替えの画面（タイトルの「着せ替え」から開く）。
 /// 上の大きな見本に、一覧で選んだ降り方が揺れて出る。購入前でも、鍵のついた降り方をタップすれば動きを見られる。
-/// 購入前は葉っぱの傘（無料）だけ使え、一覧の下に課金「広告なし＋降り方 5 種」の内容・購入・復元を置く。
-/// 購入後は一覧で選び、「決定」で覚えてタイトルへ戻る（次のプレイから使う）。「戻る」では覚えない
+/// 購入前は葉っぱの傘（無料）だけ使え、一覧の下に課金「広告なし＋着せ替え 5 種」の内容・購入・復元を置く。
+/// 使えるものは、一覧で押したらその場で覚える（決定ボタンは無い。次のプレイから使う）。鍵つきは見本を見せるだけで、覚えない
 struct RideShopView: View {
     let onBack: () -> Void
 
     @Environment(\.purchase) private var purchase
-    /// 一覧で選んでいる降り方（見本に出す。「決定」を押すまで覚えない）
+    /// 上の見本に出している降り方。使えるものなら、覚えている降り方と同じ。鍵つきなら、見本を見ているだけ
     @State private var pending = RideStyle.current(purchased: Store.shared.isPurchased)
     @State private var isBusy = false
     @State private var notice: Notice?
+    /// 「〇〇を選びました」のお知らせ。nil のときは出さない
+    @State private var toast: Toast?
+    /// 購入できたあと、ダイアログを閉じてからお知らせを出すために覚えておく
+    @State private var owesToast = false
 
     private var store: Store { .shared }
 
@@ -22,6 +26,19 @@ struct RideShopView: View {
         let message: String
     }
 
+    /// 「〇〇を選びました」のお知らせ（同じものを続けて選んでも出し直せるよう、出すたびに id を変える）
+    struct Toast: Equatable {
+        let id = UUID()
+        let text: String
+
+        /// お知らせを出しておく秒数
+        static let duration: Duration = .seconds(2)
+
+        static func message(for ride: RideStyle) -> String {
+            String(localized: "\(ride.title)を選びました")
+        }
+    }
+
     /// 選んでいる降り方が、まだ使えないものか（見本だけ見ている）
     private var pendingLocked: Bool { !pending.isFree && !store.isPurchased }
 
@@ -29,30 +46,18 @@ struct RideShopView: View {
         ZStack {
             Backdrop()
             VStack(spacing: 8) {
-                HStack {
-                    BackButton(action: onBack)
-                    Spacer()
-                }
+                ScreenHeader(title: String(localized: "着せ替え"), onBack: onBack)
                 ScrollView {
                     VStack(spacing: 14) {
-                        VStack(spacing: 4) {
-                            OutlinedText(text: String(localized: "着せ替え"), size: 26, color: .ink)
-                            Text("降りてくるときの姿を選べます")
-                                .font(.kRounded(13, .medium))
-                                .foregroundStyle(Color.ink.opacity(0.75))
-                        }
+                        Text("降りてくるときの姿を選べます")
+                            .font(.kRounded(13, .medium))
+                            .foregroundStyle(Color.ink.opacity(0.75))
                         if store.isPurchased {
                             purchasedBadge
                         }
                         bigPreview
                         rideGrid
-                        if store.isPurchased {
-                            PillButton(title: String(localized: "決定"), fill: .kGreen, textColor: .white) {
-                                RideStyle.select(pending)
-                                onBack()
-                            }
-                            .accessibilityIdentifier("rides_done")
-                        } else {
+                        if !store.isPurchased {
                             premiumCard
                         }
                     }
@@ -64,8 +69,81 @@ struct RideShopView: View {
             .padding(.top, 12)
             .frame(maxWidth: 420)
         }
+        .overlay(alignment: .bottom) { toastView }
         .task { await store.loadProduct() }
         .noticeAlert($notice)
+        // 鍵つきの見本を見ている途中で購入できたら（承認待ちのあとや復元でも）、見本に出ているものを選んだことにする
+        .onChange(of: store.isPurchased) { _, isPurchased in
+            guard isPurchased else { return }
+            guard !pending.isFree else {
+                // 葉っぱの傘を見ていたなら、前に選んでいたもの（買い直し・復元のとき）に戻すだけ
+                pending = RideStyle.current(purchased: true)
+                return
+            }
+            RideStyle.select(pending)
+            owesToast = true
+            flushToastSoon()
+        }
+        .onChange(of: notice) { _, notice in
+            if notice == nil { flushToast() }
+        }
+    }
+
+    // MARK: 選んだときのお知らせ
+
+    /// 画面の下のほうに出す 1 行のお知らせ。操作のじゃまをしない（上からでも、下のカードを押せる）
+    @ViewBuilder private var toastView: some View {
+        if let toast {
+            HStack(spacing: 8) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(.white, Color.kGreen)
+                Text(toast.text)
+                    .font(.kRounded(15, .bold))
+                    .foregroundStyle(.white)
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 10)
+            .background(Color.ink.opacity(0.92), in: .rect(cornerRadius: 18))
+            .padding(.bottom, 40)
+            .allowsHitTesting(false)
+            .transition(.opacity)
+            .accessibilityHidden(true)
+            // 2 秒たったら消す。続けて選んだら id が変わり、数え直す
+            .task(id: toast.id) {
+                try? await Task.sleep(for: Toast.duration)
+                guard !Task.isCancelled else { return }
+                withAnimation(.easeOut(duration: 0.3)) { self.toast = nil }
+            }
+        }
+    }
+
+    /// 使える降り方を選んで覚え、お知らせを出す
+    private func choose(_ ride: RideStyle) {
+        RideStyle.select(ride)
+        showToast(for: ride)
+    }
+
+    private func showToast(for ride: RideStyle) {
+        let next = Toast(text: Toast.message(for: ride))
+        withAnimation(.easeOut(duration: 0.2)) { toast = next }
+        // 読み上げでは、出たときに文を読む
+        AccessibilityNotification.Announcement(next.text).post()
+    }
+
+    /// 購入できたあとのお知らせを出す。購入・復元のダイアログが出ているあいだは、閉じるまで待つ
+    private func flushToast() {
+        guard owesToast, notice == nil else { return }
+        owesToast = false
+        showToast(for: pending)
+    }
+
+    /// 購入のダイアログは購入済みになった少しあとに出るので、出るのを待ってから確かめる
+    private func flushToastSoon() {
+        Task {
+            try? await Task.sleep(for: .milliseconds(500))
+            flushToast()
+        }
     }
 
     /// 選んでいる降り方の大きな見本
@@ -89,7 +167,7 @@ struct RideShopView: View {
 
     private var premiumCard: some View {
         VStack(spacing: 10) {
-            Text("広告なし＋降り方5種").font(.kRounded(20)).foregroundStyle(Color.kPink)
+            Text("広告なし＋着せ替え5種").font(.kRounded(20)).foregroundStyle(Color.kPink)
             Text("1回の購入で、5種すべてが使えて、広告もなくなります。点数や難しさは変わりません。")
                 .font(.kRounded(13, .medium))
                 .foregroundStyle(.secondary)
@@ -116,7 +194,7 @@ struct RideShopView: View {
 
     /// 購入済みの印
     private var purchasedBadge: some View {
-        Text("購入済み：広告なし・降り方5種")
+        Text("購入済み：広告なし・着せ替え5種")
             .font(.kRounded(14, .bold))
             .foregroundStyle(Color.kGreen)
             .padding(.horizontal, 16)
@@ -149,7 +227,7 @@ struct RideShopView: View {
             case .purchased:
                 notice = Notice(
                     title: String(localized: "ありがとうございます！"),
-                    message: String(localized: "広告なしで遊べるようになり、降り方を選べるようになりました")
+                    message: String(localized: "広告なしで遊べるようになり、着せ替えを選べるようになりました")
                 )
             case .pending:
                 notice = Notice(
@@ -179,7 +257,7 @@ struct RideShopView: View {
     static func notice(for outcome: Store.RestoreOutcome) -> Notice? {
         switch outcome {
         case .restored:
-            Notice(title: String(localized: "購入を復元しました"), message: String(localized: "広告なしで遊べ、降り方を選べます"))
+            Notice(title: String(localized: "購入を復元しました"), message: String(localized: "広告なしで遊べ、着せ替えを選べます"))
         case .notFound:
             Notice(
                 title: String(localized: "復元できる購入がありません"),
@@ -209,8 +287,9 @@ struct RideShopView: View {
         let border: Color = selected ? (locked ? .kPink : .kGreen) : .clear
         return Button {
             SoundPlayer.shared.play(.button)
-            // 購入前でも見本は切り替える。覚えるのは「決定」を押したとき
+            // 購入前でも見本は切り替える。使えるものは、その場で覚えてお知らせを出す
             pending = ride
+            if !locked { choose(ride) }
         } label: {
             VStack(spacing: 6) {
                 RidePreview(ride: ride, width: 78)

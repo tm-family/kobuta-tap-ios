@@ -481,18 +481,18 @@
         }
       }
     },
-    "タップしてスタート": {
+    "スタート": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap to Start"
+            "value": "Start"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "タップしてスタート"
+            "value": "スタート"
           }
         }
       }
@@ -513,18 +513,18 @@
         }
       }
     },
-    "‹ 戻る": {
+    "戻る": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "‹ Back"
+            "value": "Back"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "‹ 戻る"
+            "value": "戻る"
           }
         }
       }
@@ -689,22 +689,6 @@
         }
       }
     },
-    "りんごが1つ増える": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gives you one more apple"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "りんごが1つ増える"
-          }
-        }
-      }
-    },
     "ミス": {
       "localizations": {
         "en": {
@@ -781,54 +765,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "りんご → +3点"
-          }
-        }
-      }
-    },
-    "ボーナス": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bonus"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ボーナス"
-          }
-        }
-      }
-    },
-    "見破り ＋2：着ぐるみのおおかみを、タップせず見送る": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spotted +2: let a wolf in disguise pass without tapping it"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "見破り ＋2：着ぐるみのおおかみを、タップせず見送る"
-          }
-        }
-      }
-    },
-    "コンボ ＋1：こぶたを5匹続けてタップ": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Combo +1: tap 5 piglets in a row"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "コンボ ＋1：こぶたを5匹続けてタップ"
           }
         }
       }
@@ -989,22 +925,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "広告を見て続ける"
-          }
-        }
-      }
-    },
-    "やめる": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stop"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "やめる"
           }
         }
       }
@@ -2097,18 +2017,18 @@
         }
       }
     },
-    "広告なし＋降り方5種": {
+    "広告なし＋着せ替え5種": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Ads + 5 Rides"
+            "value": "No Ads + 5 Styles"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "広告なし＋降り方5種"
+            "value": "広告なし＋着せ替え5種"
           }
         }
       }
@@ -2129,50 +2049,50 @@
         }
       }
     },
-    "購入済み：広告なし・降り方5種": {
+    "購入済み：広告なし・着せ替え5種": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchased: No Ads · 5 Rides"
+            "value": "Purchased: No Ads · 5 Styles"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "購入済み：広告なし・降り方5種"
+            "value": "購入済み：広告なし・着せ替え5種"
           }
         }
       }
     },
-    "広告なしで遊べ、降り方を選べます": {
+    "広告なしで遊べ、着せ替えを選べます": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can play without ads and pick a ride."
+            "value": "You can play without ads and pick a style."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "広告なしで遊べ、降り方を選べます"
+            "value": "広告なしで遊べ、着せ替えを選べます"
           }
         }
       }
     },
-    "広告なしで遊べるようになり、降り方を選べるようになりました": {
+    "広告なしで遊べるようになり、着せ替えを選べるようになりました": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can now play without ads and pick a ride."
+            "value": "You can now play without ads and pick a style."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "広告なしで遊べるようになり、降り方を選べるようになりました"
+            "value": "広告なしで遊べるようになり、着せ替えを選べるようになりました"
           }
         }
       }
@@ -2289,22 +2209,6 @@
         }
       }
     },
-    "決定": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "決定"
-          }
-        }
-      }
-    },
     "無料": {
       "localizations": {
         "en": {
@@ -2317,6 +2221,358 @@
           "stringUnit": {
             "state": "translated",
             "value": "無料"
+          }
+        }
+      }
+    },
+    "音はオフです。設定で変えられます": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound is off. Turn it on in Settings."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音はオフです。設定で変えられます"
+          }
+        }
+      }
+    },
+    "上から降りてくるこぶたを、地面に着く前にタップしよう。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the piglets before they reach the ground."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上から降りてくるこぶたを、地面に着く前にタップしよう。"
+          }
+        }
+      }
+    },
+    "こぶたをタップ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the piglets"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "こぶたをタップ"
+          }
+        }
+      }
+    },
+    "こぶた +1点、金のこぶた +10点。地面に着く前にタップしよう": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piglet +1, golden piglet +10. Tap before they land."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "こぶた +1点、金のこぶた +10点。地面に着く前にタップしよう"
+          }
+        }
+      }
+    },
+    "おおかみはタップしない": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't tap wolves"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "おおかみはタップしない"
+          }
+        }
+      }
+    },
+    "タップするとミス。そのまま見送ればOK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tapping one is a miss. Just let it land."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップするとミス。そのまま見送ればOK"
+          }
+        }
+      }
+    },
+    "着ぐるみを見破る": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spot the disguise"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "着ぐるみを見破る"
+          }
+        }
+      }
+    },
+    "夕方から、こぶたのふりをしたおおかみが出てくる。タップせずに見送ると +2点": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From evening, wolves dressed as piglets appear. Let one land for +2."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夕方から、こぶたのふりをしたおおかみが出てくる。タップせずに見送ると +2点"
+          }
+        }
+      }
+    },
+    "レンガで守る": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brick shield"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レンガで守る"
+          }
+        }
+      }
+    },
+    "りんごを取る": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grab apples"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "りんごを取る"
+          }
+        }
+      }
+    },
+    "りんごが1つ増える（ちゃれんじは9つまで、ほかは5つまで）。のんびりは +3点": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One more apple (up to 9 in Challenge, 5 otherwise). +3 points in Relax."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "りんごが1つ増える（ちゃれんじは9つまで、ほかは5つまで）。のんびりは +3点"
+          }
+        }
+      }
+    },
+    "こぶたを5匹続けてタップすると +1点。ミスや見逃しで数え直し": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+1 for every 5 piglets in a row. A miss resets the count."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "こぶたを5匹続けてタップすると +1点。ミスや見逃しで数え直し"
+          }
+        }
+      }
+    },
+    "モードのちがい": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モードのちがい"
+          }
+        }
+      }
+    },
+    "ランキング（Game Center）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaderboard (Game Center)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ランキング（Game Center）"
+          }
+        }
+      }
+    },
+    "ちゃれんじの点数を、Game Center のランキングに載せられます。希望する場合は、ちゃれんじモードで遊んだ後に、%@ボタンを押してサインインしてください。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Challenge score can go on the Game Center leaderboard. If you'd like, play Challenge, then tap the %@ button to sign in."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ちゃれんじの点数を、Game Center のランキングに載せられます。希望する場合は、ちゃれんじモードで遊んだ後に、%@ボタンを押してサインインしてください。"
+          }
+        }
+      }
+    },
+    "ちゃれんじの点数を、Game Center のランキングに載せられます。希望する場合は、ちゃれんじモードで遊んだ後に、ランキングボタンを押してサインインしてください。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Challenge score can go on the Game Center leaderboard. If you'd like, play Challenge, then tap the Leaderboard button to sign in."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ちゃれんじの点数を、Game Center のランキングに載せられます。希望する場合は、ちゃれんじモードで遊んだ後に、ランキングボタンを押してサインインしてください。"
+          }
+        }
+      }
+    },
+    "%@を選びました": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ selected"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を選びました"
+          }
+        }
+      }
+    },
+    "① レンガをタップ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Tap the brick"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① レンガをタップ"
+          }
+        }
+      }
+    },
+    "② 5秒間守られる": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "② Safe for 5 seconds"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "② 5秒間守られる"
+          }
+        }
+      }
+    },
+    "③ おおかみもセーフ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "③ Wolves are safe too"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "③ おおかみもセーフ"
+          }
+        }
+      }
+    },
+    "セーフ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safe"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セーフ"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }

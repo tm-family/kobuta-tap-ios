@@ -4,7 +4,7 @@ import StoreKit
 import StoreKitTest
 import Testing
 
-/// 課金「広告なし＋降り方 5 種」。
+/// 課金「広告なし＋着せ替え 5 種」。
 /// 購入・返金は、コマンドラインのテスト実行では StoreKit のテスト環境が設定を書き込めず（SKInternalErrorDomain 3）、
 /// 購入の確認待ちのまま止まるので、ここでは確かめない（TestFlight の Sandbox で確かめる）
 @MainActor

@@ -3,7 +3,7 @@ import Foundation
 import Testing
 import UIKit
 
-/// 降り方（課金「広告なし＋降り方 5 種」で選べる見た目）
+/// 降り方（課金「広告なし＋着せ替え 5 種」で選べる見た目）
 @MainActor
 struct RideStyleTests {
     private static let animals: [ItemKind] = [.piglet, .golden, .wolf, .disguise]
