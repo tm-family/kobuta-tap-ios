@@ -319,7 +319,7 @@ struct SuspendedCard: View {
     }
 }
 
-/// 続ける画面（1プレイ1回。「続ける」と「やめる」を同じくらい分かりやすく、急かさない）
+/// 続ける画面（1プレイ1回。「続ける」と「おしまい」を同じくらい分かりやすく、急かさない）
 struct ContinueCard: View {
     let onContinue: () -> Void
     let onStop: () -> Void
@@ -345,7 +345,8 @@ struct ContinueCard: View {
                         if rewarded { onContinue() }
                     }
                 }
-                PillButton(title: String(localized: "やめる"), fill: Color(hex: 0xEFEDE7), action: onStop)
+                PillButton(title: String(localized: "おしまい"), fill: Color(hex: 0xEFEDE7), action: onStop)
+                    .accessibilityIdentifier("continue_stop")
             }
             .padding(24)
             .background(.white, in: .rect(cornerRadius: 24))
