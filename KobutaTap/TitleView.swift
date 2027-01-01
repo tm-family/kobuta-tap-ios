@@ -6,8 +6,10 @@ struct TitleView: View {
     let onSettings: () -> Void
     let onRides: () -> Void
 
-    /// 選んでいる降り方（購入していなければ葉っぱの傘）。着せ替えの画面で「決定」して戻ると、選び直したもので描き直す
+    /// 選んでいる降り方（購入していなければ葉っぱの傘）。着せ替えの画面で選んで戻ると、選び直したもので描き直す
     @AppStorage(RideStyle.selectedKey) private var selectedRide = RideStyle.leaf.rawValue
+    /// 音がオンか（オフのときだけ、左上にお知らせを出す）
+    @AppStorage(AppSettings.soundKey) private var soundOn = false
 
     private var ride: RideStyle {
         Store.shared.isPurchased ? RideStyle(rawValue: selectedRide) ?? .leaf : .leaf
@@ -22,10 +24,10 @@ struct TitleView: View {
                 RidePreview(ride: ride, width: 170, sways: true)
                     .id(ride)
                 Spacer()
-                PillButton(title: String(localized: "タップしてスタート"), action: onStart)
+                PillButton(title: String(localized: "スタート"), action: onStart)
                 HStack(spacing: 12) {
                     subButton("遊び方", icon: "questionmark.circle", tint: .ink, action: onHowTo)
-                    // 着せ替えの画面（課金「広告なし＋降り方 5 種」の購入・復元と、降り方を選ぶ）
+                    // 着せ替えの画面（課金「広告なし＋着せ替え 5 種」の購入・復元と、降り方を選ぶ）
                     subButton("着せ替え", icon: "balloon.fill", tint: .kPink, action: onRides)
                 }
                 Spacer().frame(height: 60)
@@ -33,12 +35,13 @@ struct TitleView: View {
             .padding(.horizontal, 44)
             .frame(maxWidth: 420)
 
+            // ランキングの入口は、ちゃれんじの結果画面だけ（遊び方のルールでそう案内する）。右上は設定だけ
             VStack {
-                HStack(spacing: 12) {
-                    Spacer()
-                    IconButton(systemName: "trophy.fill", label: String(localized: "ランキング")) {
-                        GameCenter.shared.showLeaderboard()
+                HStack(alignment: .top, spacing: 12) {
+                    if !soundOn {
+                        soundOffNotice
                     }
+                    Spacer(minLength: 0)
                     IconButton(systemName: "gearshape.fill", label: String(localized: "設定"), action: onSettings)
                 }
                 Spacer()
@@ -50,7 +53,27 @@ struct TitleView: View {
 }
 
 private extension TitleView {
-    /// 「タップしてスタート」の下に並べる、小さな絵つきのボタン（遊び方は？、着せ替えは風船）
+    /// 音がオフのときのお知らせ（表示だけで、押せない）。幅が足りなければ 2 行にして、設定のボタンに重ねない
+    var soundOffNotice: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "speaker.slash.fill")
+                .font(.system(size: 13, weight: .bold))
+                .accessibilityHidden(true)
+            Text("音はオフです。設定で変えられます")
+                .font(.kRounded(12, .bold))
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .foregroundStyle(Color.ink)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .frame(minHeight: 44)
+        .background(.white.opacity(0.8), in: .rect(cornerRadius: 16))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("title_sound_off")
+    }
+
+    /// 「スタート」の下に並べる、小さな絵つきのボタン（遊び方は？、着せ替えは風船）
     func subButton(_ title: LocalizedStringKey, icon: String, tint: Color, action: @escaping () -> Void) -> some View {
         Button {
             SoundPlayer.shared.play(.button)
@@ -81,14 +104,11 @@ struct ModeSelectView: View {
 
     var body: some View {
         ZStack {
-            Backdrop()
+            Backdrop(showsClouds: false)
             VStack(spacing: 12) {
-                HStack {
-                    BackButton(action: onBack)
-                    Spacer()
-                }
-                OutlinedText(text: String(localized: "モードを選ぶ"), size: 26, color: .ink)
-                    .padding(.bottom, 4)
+                ScreenHeader(title: String(localized: "モードを選ぶ"), onBack: onBack)
+                    // 戻るボタンの位置を、ほかの画面（左右 16pt）とそろえる
+                    .padding(.horizontal, -8)
                 ScrollView {
                     VStack(spacing: 10) {
                         card(.relaxed, color: Color(hex: 0x4F9A43), note: String(localized: "ゆっくり集めよう"), image: "piglet_normal")
