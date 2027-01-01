@@ -21,6 +21,8 @@ final class KobutaTapUITests: XCTestCase {
         let app = XCUIApplication()
         let locale = ["ja": "ja_JP", "en": "en_US", "de": "de_DE"][language] ?? "en_US"
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale, "-disable-ads"]
+        // 音は初期値のオフで起動する（引数のドメインなので端末には保存されない）
+        app.launchArguments += ["-settings_sound", "NO"]
         for kind in ["golden", "disguise", "brick", "apple"] {
             app.launchArguments += ["-intro_\(kind)", "YES"]
         }
@@ -33,8 +35,12 @@ final class KobutaTapUITests: XCTestCase {
     func testFlowFromTitleToResultAndBack() throws {
         let app = launch(language: "ja")
 
-        let start = app.buttons["タップしてスタート"]
+        let start = app.buttons["スタート"]
         XCTAssertTrue(start.waitForExistence(timeout: 10))
+        // 音がオフのときは左上にお知らせが出る。右上は設定だけで、ランキングのボタンは無い
+        XCTAssertTrue(app.descendants(matching: .any)["title_sound_off"].exists)
+        XCTAssertTrue(app.buttons["設定"].exists)
+        XCTAssertFalse(app.buttons["ランキング"].exists)
         start.tap()
 
         // のんびりは「おしまい」ですぐ終われる
@@ -52,14 +58,17 @@ final class KobutaTapUITests: XCTestCase {
 
         app.buttons["モード選択へ"].tap()
         XCTAssertTrue(relaxed.waitForExistence(timeout: 5))
-        app.buttons["‹ 戻る"].tap()
+        app.buttons["back"].tap()
 
         XCTAssertTrue(app.buttons["遊び方"].waitForExistence(timeout: 5))
         app.buttons["遊び方"].tap()
+        // 開いたときはルール。タブを押すとキャラクターに切り替わる
+        XCTAssertTrue(app.staticTexts["モードのちがい"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["howto_leaderboard_guide"].exists)
+        app.buttons["キャラクター"].tap()
         XCTAssertTrue(app.staticTexts["着ぐるみのおおかみ"].waitForExistence(timeout: 5))
-        app.buttons["ルール"].tap()
         XCTAssertTrue(app.staticTexts["ボーナス"].waitForExistence(timeout: 5))
-        app.buttons["‹ 戻る"].tap()
+        app.buttons["back"].tap()
         XCTAssertTrue(start.waitForExistence(timeout: 5))
     }
 
@@ -80,13 +89,13 @@ final class KobutaTapUITests: XCTestCase {
         app.buttons["settings_licenses"].tap()
 
         XCTAssertTrue(app.staticTexts["\"Carefree\" Kevin MacLeod (incompetech.com)"].waitForExistence(timeout: 5))
-        app.buttons["‹ 戻る"].tap()
+        app.buttons["back"].tap()
         XCTAssertTrue(app.switches["settings_sound"].waitForExistence(timeout: 5))
-        app.buttons["‹ 戻る"].tap()
-        XCTAssertTrue(app.buttons["タップしてスタート"].waitForExistence(timeout: 5))
+        app.buttons["back"].tap()
+        XCTAssertTrue(app.buttons["スタート"].waitForExistence(timeout: 5))
     }
 
-    /// タイトル → 着せ替え（購入前は購入・復元のボタンと鍵つきの降り方。鍵つきをタップすると見本だけ見られる）→ タイトル
+    /// タイトル → 着せ替え（購入前は購入・復元のボタンと鍵つきの降り方。鍵つきをタップすると見本だけ見られる。決定ボタンは無い）→ タイトル
     @MainActor
     func testRides() throws {
         let app = launch(language: "ja")
@@ -100,16 +109,15 @@ final class KobutaTapUITests: XCTestCase {
         for ride in ["leaf", "bird", "parachute", "balloons", "fluff", "bubble"] {
             XCTAssertTrue(app.buttons["ride_\(ride)"].exists, ride)
         }
-        // 購入前は「決定」が無く、鍵つきを選ぶと「購入すると使えます」が出る
-        XCTAssertFalse(app.buttons["rides_done"].exists)
+        // 鍵つきを選ぶと「購入すると使えます」が出る
         XCTAssertFalse(app.staticTexts["rides_locked_note"].exists)
         app.buttons["ride_bird"].tap()
         XCTAssertTrue(app.staticTexts["rides_locked_note"].waitForExistence(timeout: 5))
         app.buttons["ride_leaf"].tap()
         XCTAssertFalse(app.staticTexts["rides_locked_note"].exists)
 
-        app.buttons["‹ 戻る"].tap()
-        XCTAssertTrue(app.buttons["タップしてスタート"].waitForExistence(timeout: 5))
+        app.buttons["back"].tap()
+        XCTAssertTrue(app.buttons["スタート"].waitForExistence(timeout: 5))
     }
 
     /// 英語の端末では、画面の文字が英語になる
@@ -117,7 +125,7 @@ final class KobutaTapUITests: XCTestCase {
     func testEnglishTitleAndModes() throws {
         let app = launch(language: "en")
 
-        let start = app.buttons["Tap to Start"]
+        let start = app.buttons["Start"]
         XCTAssertTrue(start.waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["How to Play"].exists)
         start.tap()
@@ -132,7 +140,7 @@ final class KobutaTapUITests: XCTestCase {
     func testOtherLanguagesFallBackToEnglish() throws {
         let app = launch(language: "de")
 
-        let start = app.buttons["Tap to Start"]
+        let start = app.buttons["Start"]
         XCTAssertTrue(start.waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["How to Play"].exists)
         start.tap()
@@ -144,7 +152,7 @@ final class KobutaTapUITests: XCTestCase {
     func testSuspendHidesBoardAndResumes() throws {
         let app = launch(language: "ja")
 
-        let start = app.buttons["タップしてスタート"]
+        let start = app.buttons["スタート"]
         XCTAssertTrue(start.waitForExistence(timeout: 10))
         start.tap()
         let relaxed = app.buttons["mode_relaxed"]
