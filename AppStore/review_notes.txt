@@ -1,7 +1,7 @@
 Kobuta Tap - Notes for App Review
 
 1. SCREEN RECORDING
-Two screen recordings from a physical iPhone are attached. The first starts by launching the app and shows the tracking permission prompt, the title screen, "How to Play", a play in Easy mode including "Watch an Ad to Continue", the "Customize" screen with the In-App Purchase, a play after the purchase, and Settings. The second shows a play in Challenge mode and the Game Center leaderboard.
+Two iPhone screen recordings are attached as one file. The first starts by launching the app and shows the tracking permission prompt, the title screen, "How to Play", a play in Easy mode including "Watch an Ad to Continue", the "Customize" screen with the In-App Purchase, a play after the purchase, and Settings. The second shows a play in Challenge mode and the Game Center leaderboard.
 The app has no account registration, login, or user-generated content. It has one non-consumable In-App Purchase, "No Ads + 5 Styles", which is shown in the first recording.
 
 2. PURPOSE AND TARGET AUDIENCE
