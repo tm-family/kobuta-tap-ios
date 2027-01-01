@@ -1,4 +1,4 @@
-"No Ads + 5 Rides" is a non-consumable In-App Purchase with two benefits. It is the only In-App Purchase in the app.
+"No Ads + 5 Styles" is a non-consumable In-App Purchase with two benefits. It is the only In-App Purchase in the app.
 
 1. No ads
 The app shows only rewarded ads, and only when the player chooses to watch one:
@@ -6,17 +6,17 @@ The app shows only rewarded ads, and only when the player chooses to watch one:
 - Challenge: the 1st, 4th, 7th, ... apple in each play is taken with "Watch an Ad to Take It".
 After the purchase, these buttons become "Continue" and the apples are taken without an ad.
 
-2. Rides
+2. Styles
 Five ways for the characters to float down: Flying Bird, Parachute, Balloons, Dandelion Fluff and Soap Bubble. The Leaf Umbrella is free.
-The rides change only the look. Scores, hit areas, falling speed and difficulty are the same with every ride.
+The styles change only the look. Scores, hit areas, falling speed and difficulty are the same with every style.
 
 HOW TO PURCHASE
 No login or account is required.
 1. On the title screen, tap "Customize" (next to "How to Play").
-2. On the "Customize" screen, tap "Buy for <price>" below the list of rides and confirm the purchase. Before the purchase, tapping a locked ride only shows its preview at the top.
-3. After the purchase, tap a ride and then "Done" to use it. It is used from the next play.
+2. On the "Customize" screen, tap "Buy for <price>" below the list of styles and confirm the purchase. Before the purchase, tapping a locked style only shows its preview at the top.
+3. After the purchase, tap a style to use it. It is selected right away ("<name> selected" appears) and is used from the next play.
 
 HOW TO RESTORE
 Tap "Restore Purchases" on the "Customize" screen, or open Settings (the gear button on the title screen) and tap "Restore Purchases".
 
-The screenshot shows the English UI. On Japanese devices, the same screen is labeled "着せ替え" [Customize].
+The screenshot shows the English UI after the purchase. On Japanese devices, the same screen is labeled "着せ替え" [Customize].

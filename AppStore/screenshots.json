@@ -4,6 +4,8 @@
     "scenes:       撮る画面。この順が App Store の並び順になる（ファイル名の番号もこの順）。",
     "              scene は起動引数 -screenshot-scene に渡す値で、ScreenshotDemo.Scene の rawValue と一致させる。",
     "              App Store Connect の上限は 1 言語・1 表示サイズにつき 10 枚。",
+    "              課金の画面（着せ替え）は入れない（審査ガイドライン 2.3.2・2.3.7 に気を配る必要があるため。",
+    "              課金アイテムの審査用のスクリーンショットは in_app_purchases.json の review で別に載せる）。",
     "displayTypes: App Store Connect の表示サイズ。devices は上から順に、ランナーに入っている機種を使う。",
     "              sizes は App Store Connect が受け付ける寸法（縦向き）。先頭が撮る・縮めて作る寸法で、",
     "              iPhone Duo のように画面が 2 つある機種では、撮る画面を選ぶのにも使う。",
@@ -21,9 +23,8 @@
     { "file": "03_home", "scene": "home" },
     { "file": "04_modes", "scene": "modes" },
     { "file": "05_relaxed", "scene": "relaxed" },
-    { "file": "06_rides", "scene": "rides" },
-    { "file": "07_result", "scene": "result" },
-    { "file": "08_how_to", "scene": "how_to" }
+    { "file": "06_result", "scene": "result" },
+    { "file": "07_how_to", "scene": "how_to" }
   ],
   "displayTypes": {
     "APP_IPHONE_61": {
