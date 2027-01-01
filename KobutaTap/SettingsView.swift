@@ -5,7 +5,7 @@ struct SettingsView: View {
     let onBack: () -> Void
     let onLicenses: () -> Void
 
-    @AppStorage(AppSettings.soundKey) private var soundOn = true
+    @AppStorage(AppSettings.soundKey) private var soundOn = false
     @AppStorage(AppSettings.hapticsKey) private var hapticsOn = true
     @State private var isRestoring = false
     @State private var restoreNotice: RideShopView.Notice?
@@ -14,13 +14,7 @@ struct SettingsView: View {
         ZStack {
             Backdrop()
             VStack(spacing: 14) {
-                ZStack {
-                    Text("設定").font(.kRounded(18)).foregroundStyle(Color.ink)
-                    HStack {
-                        BackButton(action: onBack)
-                        Spacer()
-                    }
-                }
+                ScreenHeader(title: String(localized: "設定"), onBack: onBack)
                 VStack(spacing: 0) {
                     toggleRow(
                         icon: "speaker.wave.2.fill",
@@ -39,7 +33,7 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings_haptics")
                 }
                 .background(.white, in: .rect(cornerRadius: 24))
-                // 機種変更や再インストールのあとに、課金「広告なし＋降り方 5 種」を取り戻す
+                // 機種変更や再インストールのあとに、課金「広告なし＋着せ替え 5 種」を取り戻す
                 linkRow(icon: "arrow.clockwise", title: String(localized: "購入を復元")) {
                     guard !isRestoring else { return }
                     isRestoring = true
@@ -136,13 +130,7 @@ struct LicensesView: View {
         ZStack {
             Backdrop()
             VStack(spacing: 14) {
-                ZStack {
-                    Text("ライセンス").font(.kRounded(18)).foregroundStyle(Color.ink)
-                    HStack {
-                        BackButton(action: onBack)
-                        Spacer()
-                    }
-                }
+                ScreenHeader(title: String(localized: "ライセンス"), onBack: onBack)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         // このアプリ自身の権利を先に書き、ほかの人の素材のクレジットと分ける

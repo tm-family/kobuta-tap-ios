@@ -21,21 +21,26 @@ extension Font {
 
 /// メニュー画面の背景（昼の空と草原）
 struct Backdrop: View {
+    /// 空の雲を出すか（モード選択はカードと重なってごちゃごちゃするので出さない）
+    var showsClouds = true
+
     var body: some View {
         GeometryReader { geo in
             let unit = geo.size.height / 624
             ZStack(alignment: .bottom) {
                 LinearGradient(colors: [Color(hex: 0x7CC6F2), Color(hex: 0xDDF2FC)], startPoint: .top, endPoint: .bottom)
-                Image("sky_cloud")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 100 * unit)
-                    .position(x: geo.size.width / 2 - 90 * unit, y: 180 * unit)
-                Image("sky_cloud")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 84 * unit)
-                    .position(x: geo.size.width / 2 + 90 * unit, y: 300 * unit)
+                if showsClouds {
+                    Image("sky_cloud")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 100 * unit)
+                        .position(x: geo.size.width / 2 - 90 * unit, y: 180 * unit)
+                    Image("sky_cloud")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 84 * unit)
+                        .position(x: geo.size.width / 2 + 90 * unit, y: 300 * unit)
+                }
                 Image("ground_day")
                     .resizable()
                     .frame(width: max(640 * unit, geo.size.width), height: 204 * unit)
@@ -108,7 +113,7 @@ struct PillButton: View {
     }
 }
 
-/// 画面の左上の「‹ 戻る」ボタン（白いカプセルにうすい影）。押せる大きさは 44pt 四方より小さくしない
+/// 画面の左上の戻るボタン（「＜」の線だけ。文字と背景は付けない）。押せる大きさは 44pt 四方
 struct BackButton: View {
     let action: () -> Void
 
@@ -117,17 +122,38 @@ struct BackButton: View {
             SoundPlayer.shared.play(.button)
             action()
         } label: {
-            Text("‹ 戻る")
-                .font(.kRounded(15, .bold))
+            Image(systemName: "chevron.left")
+                .font(.system(size: 22, weight: .bold))
                 .foregroundStyle(Color.ink)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 8)
-                .background(.white, in: Capsule())
-                .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
-                .frame(minWidth: 44, minHeight: 44)
+                .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Text("戻る"))
+        .accessibilityIdentifier("back")
+    }
+}
+
+/// 画面のいちばん上の行（左に戻るボタン、同じ行の中央に 18pt の見出し）。戻るボタンのある画面でそろえる
+struct ScreenHeader: View {
+    let title: String
+    let onBack: () -> Void
+
+    var body: some View {
+        ZStack {
+            Text(title)
+                .font(.kRounded(18))
+                .foregroundStyle(Color.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                // 戻るボタンに重ならないよう、左右を同じだけ空ける
+                .padding(.horizontal, 48)
+                .accessibilityAddTraits(.isHeader)
+            HStack {
+                BackButton(action: onBack)
+                Spacer()
+            }
+        }
     }
 }
 

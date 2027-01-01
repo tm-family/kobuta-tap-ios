@@ -10,18 +10,18 @@
       "internalID" : "6755000001",
       "localizations" : [
         {
-          "description" : "広告なしで続けられ、降り方を5種から選べます",
-          "displayName" : "広告なし＋降り方5種",
+          "description" : "広告なしで続けられ、着せ替えを5種から選べます",
+          "displayName" : "広告なし＋着せ替え5種",
           "locale" : "ja"
         },
         {
-          "description" : "Continue without ads and pick from 5 rides.",
-          "displayName" : "No Ads + 5 Rides",
+          "description" : "Continue without ads and pick from 5 styles.",
+          "displayName" : "No Ads + 5 Styles",
           "locale" : "en_US"
         }
       ],
       "productID" : "jp.shilokuma.TinyPigTap.premium",
-      "referenceName" : "Premium (No Ads + Rides)",
+      "referenceName" : "Premium (No Ads + Styles)",
       "type" : "NonConsumable"
     }
   ],
