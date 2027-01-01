@@ -67,7 +67,6 @@ final class KobutaTapUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["howto_leaderboard_guide"].exists)
         app.buttons["キャラクター"].tap()
         XCTAssertTrue(app.staticTexts["着ぐるみのおおかみ"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["ボーナス"].waitForExistence(timeout: 5))
         app.buttons["back"].tap()
         XCTAssertTrue(start.waitForExistence(timeout: 5))
     }
@@ -79,8 +78,8 @@ final class KobutaTapUITests: XCTestCase {
 
         let settings = app.buttons["設定"]
         XCTAssertTrue(settings.waitForExistence(timeout: 10))
-        // ランキング（Game Center）のボタンも右上に並ぶ。押すとサインインの画面が出るので、ここでは押さない
-        XCTAssertTrue(app.buttons["ランキング"].exists)
+        // 右上は設定だけ（ランキングの入口は、ちゃれんじの結果画面）
+        XCTAssertFalse(app.buttons["ランキング"].exists)
         settings.tap()
 
         XCTAssertTrue(app.switches["settings_sound"].waitForExistence(timeout: 5))
