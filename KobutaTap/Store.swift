@@ -1,7 +1,7 @@
 import Foundation
 import StoreKit
 
-/// アプリ内課金「広告なし＋降り方 5 種」（StoreKit 2。非消耗型の 1 商品。課金はこの 1 つだけ）。
+/// アプリ内課金「広告なし＋着せ替え 5 種」（StoreKit 2。非消耗型の 1 商品。課金はこの 1 つだけ）。
 /// 購入すると、広告を見ずに続ける・りんごを取れ、降り方を 5 種から選べる。
 /// 購入済みかは購入の権利（Transaction.currentEntitlements）で決め、起動直後や通信できないときのために前回の結果も覚えておく
 @MainActor

@@ -7,9 +7,13 @@ enum AppSettings {
     /// 振動
     static let hapticsKey = "settings_haptics"
 
-    /// 起動時に呼ぶ。保存した値が無いときは、音も振動もオン
-    static func registerDefaults() {
-        UserDefaults.standard.register(defaults: [soundKey: true, hapticsKey: true])
+    /// 保存した値が無いときの値。音はオフ（静かな場所で開いて、いきなり鳴らないように）、振動はオン。
+    /// 設定を一度でも切り替えた人は、保存した値のまま
+    static let defaults: [String: Bool] = [soundKey: false, hapticsKey: true]
+
+    /// 起動時に呼ぶ
+    static func registerDefaults(in store: UserDefaults = .standard) {
+        store.register(defaults: defaults)
     }
 
     static var isSoundOn: Bool { UserDefaults.standard.bool(forKey: soundKey) }
